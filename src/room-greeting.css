@@ -1,0 +1,4 @@
+.room-greeting{position:absolute;right:12%;top:26%;z-index:3;max-width:155px;padding:10px 13px;border:1px solid rgba(243,235,208,.7);border-radius:16px 16px 4px 16px;background:#f3ebd0;color:#2f4a3a;font-size:.78rem;font-weight:800;line-height:1.25;opacity:0;pointer-events:none;transform:translateY(9px) scale(.94);transition:opacity .24s ease,transform .24s ease;box-shadow:0 12px 24px rgba(0,0,0,.22)}
+.room-greeting b{display:inline-block;animation:room-wave .9s ease-in-out infinite alternate}
+.room-canvas:hover .room-greeting,.room-canvas:focus-within .room-greeting{opacity:1;transform:translateY(0) scale(1)}
+@keyframes room-wave{to{transform:rotate(18deg)}}
