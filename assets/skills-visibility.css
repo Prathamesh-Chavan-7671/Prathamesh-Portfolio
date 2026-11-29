@@ -1,0 +1,61 @@
+/* Keep the Skills page readable even when it is opened without the editorial theme. */
+.abody .bento .cat {
+  background: #2F4A3A;
+  color: #F3EBD0;
+  border: 1px solid rgba(243, 235, 208, .22);
+  box-shadow: 0 18px 42px rgba(10, 26, 17, .2);
+}
+
+.abody .bento .cat h3,
+.abody .bento .cat h3 small {
+  color: #F3EBD0;
+}
+
+.abody .bento .cat h3 small {
+  color: #D9B26B;
+}
+
+.abody .bento .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.abody .bento .chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: .32rem .82rem;
+  border: 1px solid rgba(243, 235, 208, .2);
+  border-radius: 999px;
+  background: rgba(243, 235, 208, .12);
+  color: #F3EBD0;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.abody .bento .cat.ex {
+  background: #365744;
+}
+
+.abody .bento .cat.ex .chip {
+  background: rgba(243, 235, 208, .16);
+}
+
+.skill-cloud li {
+  background: #F3EBD0;
+  border: 1px solid rgba(47, 74, 58, .1);
+}
+
+.skill-cloud img {
+  display: block;
+  opacity: 1;
+}
+
+@media (max-width: 700px) {
+  .abody .bento .cat { padding: 1.25rem; }
+  .abody .bento .chip { font-size: .9rem; }
+}
