@@ -1,0 +1,12 @@
+/* Portfolio palette: #004643 (60) / #F0EDE5 (30) / #006543 (10). */
+:root{--deep:#004643;--paper:#F0EDE5;--accent:#006543}
+body{background:var(--deep);color:var(--paper)}
+body::before{background:radial-gradient(ellipse 58% 52% at 5% 8%,rgba(0,101,67,.5),transparent 70%),radial-gradient(ellipse 44% 40% at 92% 36%,rgba(240,237,229,.11),transparent 70%),linear-gradient(130deg,#004643,#003a37 58%,#004643)!important;animation:none}
+.nav{background:rgba(0,70,67,.72);border-color:rgba(240,237,229,.22)}.navcta,.button.primary{background:var(--paper);color:var(--deep)}
+.hero h1 em,.proof strong{background:linear-gradient(120deg,var(--paper),#b9ded0 48%,var(--paper));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero::after{background:radial-gradient(circle,rgba(0,101,67,.58),transparent 66%)!important;filter:blur(14px);animation:none}.hero-skill-cloud{background:radial-gradient(circle,rgba(0,101,67,.62),rgba(240,237,229,.08) 42%,transparent 70%)}.hero-skill-cloud::before{border-color:rgba(240,237,229,.38)}.hero-skill-cloud::after{border-color:rgba(0,101,67,.95)}
+.hero-skill-cloud span{background:var(--paper)}.portrait-glass{background:rgba(240,237,229,.9);color:var(--deep)}
+.proof{background:rgba(0,70,67,.74);border-color:rgba(240,237,229,.18)}.section::before{background:radial-gradient(circle,rgba(0,101,67,.3),transparent 68%)}
+.project-card{background:linear-gradient(145deg,rgba(0,101,67,.58),rgba(0,70,67,.88));border-color:rgba(240,237,229,.18)}.project-card.cream{background:var(--paper);color:var(--deep)}.project-card-content::before,.project-card>.project-card-content>p{color:#b9ded0}.project-card.cream .project-card-content::before,.project-card.cream>.project-card-content>p{color:var(--accent)}
+.credential-card,.writing .article{background:rgba(240,237,229,.08);border-color:rgba(240,237,229,.2)}.security{background:linear-gradient(135deg,#004643,#006543);border-color:rgba(240,237,229,.22)}.contact{background:var(--paper);color:var(--deep)}footer{background:#003b39;color:var(--paper)}
+@media(prefers-reduced-motion:reduce){.hero-skill-cloud::before,.hero-skill-cloud::after{animation:none}}
