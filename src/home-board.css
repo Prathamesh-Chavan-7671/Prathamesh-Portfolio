@@ -1,0 +1,66 @@
+/* Home portfolio board: warm studio canvas with a dark-green project-panel system. */
+body { background: #D8D1BD; color: #2F4A3A; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .52; background: radial-gradient(circle at 20% 8%, rgba(255,255,255,.8), transparent 25%), radial-gradient(circle at 82% 35%, rgba(47,74,58,.13), transparent 36%), repeating-linear-gradient(108deg, rgba(47,74,58,.022) 0 1px, transparent 1px 5px); }
+main { padding: 1.25rem; background: transparent; }
+.nav { background: rgba(47,74,58,.94); border-color: rgba(243,235,208,.34); color: #F3EBD0; }
+.navcta { background: #F3EBD0; color: #2F4A3A; }
+
+.hero { width: min(1320px, 100%); min-height: min(740px, calc(100vh - 6rem)); margin: 5.75rem auto 1.2rem; padding: clamp(3rem,7vw,7rem); border: 1px solid rgba(47,74,58,.35); border-radius: 0; background: linear-gradient(135deg, #244638, #16382E); box-shadow: 0 20px 32px rgba(34,42,31,.22); }
+.hero::before { content: "PORTFOLIO / 2026"; position: absolute; top: 1.2rem; left: 1.5rem; color: rgba(243,235,208,.62); font-size: .62rem; font-weight: 800; letter-spacing: .16em; }
+.hero h1 { font-size: clamp(3.3rem, 7.5vw, 8rem); max-width: 8ch; }
+.hero h1 em { color: #F3EBD0; }
+.hero .lede { color: rgba(243,235,208,.76); }
+.hero .button.primary { background: #F3EBD0; color: #2F4A3A; }
+.hero .textlink { color: #F3EBD0; }
+.hero-meta { border-top: 1px solid rgba(243,235,208,.22); padding-top: 1rem; }
+.hero-noise { opacity: .2; }
+
+.portrait-stage { width: min(37vw, 33rem); height: min(43vw, 35rem); }
+.portrait-glass { background: #F3EBD0; border-color: transparent; color: #2F4A3A; border-radius: 0; }
+.portrait-glass span:nth-child(2), .portrait-glass span:nth-child(3) { color: #2F4A3A; }
+.hero-skill-cloud { background: radial-gradient(circle, rgba(243,235,208,.2), transparent 65%); }
+.hero-skill-cloud:before { border-color: rgba(243,235,208,.45); }
+.hero-skill-cloud:after { border-color: rgba(217,178,107,.8); }
+.hero-skill-cloud span { border-radius: 5px; box-shadow: 7px 9px 0 rgba(7,30,23,.32); }
+
+.proof { width: min(1320px, 100%); margin: 0 auto 1.2rem; border: 0; background: #2F4A3A; color: #F3EBD0; box-shadow: 0 14px 24px rgba(34,42,31,.17); }
+.proof div { padding: 2.25rem clamp(1.25rem,4vw,4.25rem); border-color: rgba(243,235,208,.2); }
+.proof strong { color: #F3EBD0; }
+
+.section { width: min(1320px, 100%); max-width: none; margin: 0 auto 1.2rem; padding: clamp(3rem,6vw,5.5rem); border: 1px solid rgba(47,74,58,.3); border-radius: 0; background: #2F4A3A; color: #F3EBD0; box-shadow: 0 16px 28px rgba(34,42,31,.16); }
+.section-head h2, .security h2 { color: #F3EBD0; }
+.section-head .textlink { color: #D9B26B; }
+.section-head > p, .security > div > p { color: #D9B26B; }
+
+.project-grid { gap: 1.25rem; }
+.project-card { border-radius: 0; border-color: rgba(243,235,208,.3); box-shadow: 8px 9px 0 rgba(12,33,25,.28); }
+.project-card:hover { box-shadow: 11px 12px 0 rgba(12,33,25,.3); }
+.project-card.cream { background: #F3EBD0; }
+.project-visual { border-bottom: 1px solid rgba(243,235,208,.22); }
+.project-card-content { position: relative; }
+.project-card-content::before { content: "CASE STUDY"; position: absolute; top: 1rem; right: 1.25rem; color: rgba(243,235,208,.46); font-size: .58rem; font-weight: 800; letter-spacing: .12em; }
+.project-card.cream .project-card-content::before { color: rgba(47,74,58,.5); }
+
+.timeline { border-color: rgba(243,235,208,.35); }
+.timeline article { border-color: rgba(243,235,208,.2); }
+.timeline p { color: #D9B26B; }
+.credentials { border-top: 0; }
+.credential-card { border-radius: 0; background: rgba(243,235,208,.09); }
+.credential-card:hover { background: rgba(243,235,208,.15); }
+.security { grid-template-columns: 1fr .8fr; gap: 8%; background: #244638; }
+.security .button.secondary { background: #F3EBD0; color: #2F4A3A; border: 0; }
+.writing .article { border-radius: 0; background: rgba(243,235,208,.08); }
+
+.contact { width: min(1320px, 100%); margin: 0 auto 1.2rem; padding: clamp(4rem,9vw,9rem) clamp(2rem,7vw,7rem); background: #F3EBD0; border: 1px solid rgba(47,74,58,.3); box-shadow: 0 16px 28px rgba(34,42,31,.14); }
+footer { width: min(1320px, 100%); margin: 0 auto; padding: 1.6rem; background: #2F4A3A; color: #F3EBD0; }
+
+@media (max-width: 800px) {
+  main { padding: .6rem; }
+  .hero { min-height: 0; margin-top: 4.5rem; padding: 4rem 1.5rem 5rem; }
+  .hero::before { left: 1.5rem; }
+  .hero h1 { font-size: clamp(3rem, 16vw, 5.5rem); }
+  .portrait-stage { width: min(88vw, 27rem); height: min(88vw, 27rem); }
+  .proof, .section, .contact { margin-bottom: .6rem; }
+  .section { padding: 3rem 1.4rem; }
+  .security { grid-template-columns: 1fr; }
+}
