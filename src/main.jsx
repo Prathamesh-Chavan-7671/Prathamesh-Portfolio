@@ -3,6 +3,8 @@ import { createRoot } from 'react-dom/client';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import './home.css';
 import './home-board.css';
+import './future-motion.css';
+import './cinematic-webgl.css';
 import './portrait.css';
 import './mobile-portrait.css';
 import './security-graphic.css';
@@ -12,6 +14,7 @@ import './selected-work.css';
 import HeroSkillCloud from './HeroSkillCloud.jsx';
 import './hero-skill-cloud.css';
 const PortraitAura = React.lazy(() => import('./PortraitAura.jsx'));
+const CinematicWebGL = React.lazy(() => import('./CinematicWebGL.jsx'));
 
 const projects = [
   { title: 'Knowledge-sharing platform', label: 'Editorial platform · Multi-role workflows', copy: 'Publishing and peer review in one structured workspace for contributors, editors and reviewers.', image: 'https://ik.imagekit.io/c9crfmeez/Pharminsight.png', href: 'work/knowledge-sharing-platform/', tone: 'sage', graphic: 'publishing' },
@@ -42,7 +45,7 @@ function App() {
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
   const portraitY = useTransform(scrollYProgress, [0, 1], [0, 96]);
   const portraitRotate = useTransform(scrollYProgress, [0, 1], [0, 10]);
-  return <main>
+  return <main><Suspense fallback={null}><CinematicWebGL /></Suspense>
     <nav className="nav"><a className="brand" href="#top"><b>PC</b><span>Prathamesh Chavan</span></a><div className="navlinks"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#security">Security</a><a href="writing/">Writing</a></div><a className="navcta" href="#contact">Start a project</a></nav>
     <section className="hero" id="top" ref={heroRef}><div className="hero-noise" /><div className="hero-copy"><motion.p variants={rise} initial="hidden" animate="show" className="eyebrow">Full-stack engineer · Mumbai, India</motion.p><motion.h1 variants={rise} initial="hidden" animate="show" transition={{ delay: .08 }}>Production platforms,<br /><em>built to hold up.</em></motion.h1><motion.p variants={rise} initial="hidden" animate="show" transition={{ delay: .16 }} className="lede">I design and ship web software from interface to deployment, with security-minded engineering built in from the start.</motion.p><motion.div variants={rise} initial="hidden" animate="show" transition={{ delay: .24 }} className="hero-actions"><a className="button primary" href="#contact">Start a project</a><a className="textlink" href="#work">Explore selected work</a></motion.div></div><motion.div className="portrait-stage" style={reduced ? {} : { y: portraitY, rotateZ: portraitRotate }} initial={reduced ? false : { opacity: 0, scale: .92, rotateY: -12 }} animate={{ opacity: 1, scale: 1, rotateY: 0 }} transition={{ duration: .9, delay: .16, ease: [0.22, 1, 0.36, 1] }} whileHover={reduced ? {} : { rotateY: 5, rotateX: -3, y: -8 }}><Suspense fallback={null}><PortraitAura /></Suspense><HeroSkillCloud /><div className="portrait-glass"><span>BUILD</span><span>SHIP</span><span>SECURE</span></div></motion.div><div className="hero-meta"><span>Available for new work</span><span>Next.js · PostgreSQL · Docker</span></div></section>
     <section className="proof" aria-label="Portfolio highlights">{[['2+', 'Years in production'], ['3', 'Live platforms shipped'], ['45.7%', 'Traffic growth delivered']].map(([number, label], i) => <motion.div key={label} initial={reduced ? false : { opacity: 0, scale: .86 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, amount: .5 }} transition={{ delay: i * .1, type: 'spring', stiffness: 160, damping: 16 }} whileHover={reduced ? {} : { y: -5 }}><strong>{number}</strong><span>{label}</span></motion.div>)}</section>

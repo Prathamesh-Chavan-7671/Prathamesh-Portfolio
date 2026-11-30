@@ -1,0 +1,57 @@
+/* Full-bleed, luminous interface layer for the React home page. */
+body { background: #0C2119; color: #F3EBD0; }
+body::before { opacity: 1; background: radial-gradient(ellipse 60% 48% at 8% 12%, rgba(67,138,109,.28), transparent 68%), radial-gradient(ellipse 48% 42% at 90% 31%, rgba(217,178,107,.18), transparent 70%), linear-gradient(115deg, #0C2119, #102E23 54%, #0B1D17); animation: ambient-shift 18s ease-in-out infinite alternate; }
+main { padding: 0; overflow: hidden; }
+.nav { top: 18px; width: min(1240px, calc(100% - 32px)); border-radius: 1.1rem; background: rgba(13,37,28,.68); border-color: rgba(243,235,208,.2); box-shadow: 0 14px 45px rgba(0,0,0,.18); }
+.navcta { border-radius: .7rem; background: linear-gradient(135deg,#F3EBD0,#D9B26B); }
+
+.hero { width: 100%; min-height: min(860px, 100svh); margin: 0; padding: clamp(8rem,14vw,12rem) max(6vw,32px) clamp(5rem,9vw,8rem); border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.hero::before { content: "SYSTEMS / EXPERIENCES / IMPACT"; top: auto; bottom: 2.2rem; left: max(6vw,32px); font-size: .68rem; letter-spacing: .18em; }
+.hero::after { content:""; position:absolute; z-index:-1; width:54vw; height:54vw; min-width:34rem; min-height:34rem; right:-10vw; top:5%; border-radius:50%; background:conic-gradient(from 20deg, rgba(217,178,107,.05), rgba(102,198,155,.2), rgba(84,127,190,.14), rgba(217,178,107,.05)); filter:blur(20px); animation: halo-spin 22s linear infinite; }
+.hero h1 { max-width: 10ch; font-size: clamp(4rem,8vw,9.5rem); line-height: .86; text-wrap: balance; }
+.hero h1 em { background:linear-gradient(110deg,#D9B26B,#F3EBD0 50%,#83C5A2); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.hero .lede { font-size:clamp(1.05rem,1.5vw,1.3rem); }
+.hero-actions .button, .hero-actions .textlink { border-radius:.75rem; }
+.hero-meta { bottom:2.2rem; left:auto; right:max(6vw,32px); width:auto; border:0; padding:0; }
+.hero-noise { opacity:.32; mask-image:radial-gradient(circle at 48% 42%, #000, transparent 74%); }
+
+.portrait-stage { width:min(40vw,38rem); height:min(46vw,39rem); filter:drop-shadow(0 32px 40px rgba(0,0,0,.22)); }
+.portrait-glass { right:-2%; bottom:5%; border-radius:1rem; background:rgba(243,235,208,.84); backdrop-filter:blur(18px); box-shadow:0 14px 26px rgba(0,0,0,.15); }
+.hero-skill-cloud { background:radial-gradient(circle,rgba(131,197,162,.3),rgba(217,178,107,.08) 43%,transparent 68%); }
+.hero-skill-cloud::before { inset:3%; border-style:dashed; animation:orbit 18s linear infinite; }
+.hero-skill-cloud::after { inset:18%; animation:orbit-reverse 12s linear infinite; }
+.hero-skill-cloud span { border-radius:1rem; box-shadow:0 14px 28px rgba(0,0,0,.22), inset 0 1px rgba(255,255,255,.85); }
+
+.proof { width:100%; margin:0; border:0; border-top:1px solid rgba(243,235,208,.13); border-bottom:1px solid rgba(243,235,208,.13); background:rgba(11,32,24,.5); backdrop-filter:blur(20px); box-shadow:none; }
+.proof div { padding:clamp(2.2rem,4vw,4.2rem) max(6vw,32px); }
+.proof strong { font-size:clamp(3rem,6vw,6.5rem); background:linear-gradient(135deg,#F3EBD0,#D9B26B); -webkit-background-clip:text; background-clip:text; color:transparent; }
+
+.section { width:100%; margin:0; padding:clamp(5rem,9vw,10rem) max(6vw,32px); border:0; border-radius:0; background:transparent; box-shadow:none; }
+.section::before { content:""; position:absolute; width:38rem; height:38rem; border-radius:50%; background:radial-gradient(circle,rgba(131,197,162,.09),transparent 68%); filter:blur(8px); pointer-events:none; }
+.section:nth-of-type(2n)::before { right:-15rem; top:-16rem; }
+.section-head { grid-template-columns:.45fr minmax(0,1.1fr) .35fr; max-width:1500px; margin:0 auto 4.5rem; }
+.section-head h2 { font-size:clamp(2.7rem,5.5vw,6.5rem); }
+.project-grid { max-width:1500px; margin:auto; gap:1.5rem; }
+.project-card { border:1px solid rgba(243,235,208,.16); border-radius:1.5rem; background:linear-gradient(145deg,rgba(52,99,78,.72),rgba(16,43,33,.82)); box-shadow:0 24px 55px rgba(0,0,0,.16); overflow:hidden; }
+.project-card:first-child { grid-column:span 8; }.project-card:nth-child(2){grid-column:span 4}.project-card:nth-child(3){grid-column:2 / span 10}
+.project-card:hover { transform:translateY(-10px); border-color:rgba(243,235,208,.5); box-shadow:0 35px 66px rgba(0,0,0,.28); }
+.project-card.cream { background:linear-gradient(145deg,#F3EBD0,#D9D0B4); }
+.project-visual { border-bottom:1px solid rgba(243,235,208,.13); }
+.project-card-content::before { color:rgba(243,235,208,.65); }
+.credential-grid { max-width:1500px; margin-left:auto; margin-right:auto; }
+.credential-card { border-radius:1rem; background:rgba(243,235,208,.07); backdrop-filter:blur(14px); }
+.timeline { max-width:1500px; margin:auto; }.timeline article:hover { background:rgba(243,235,208,.07); }
+.security { max-width:1500px; margin:0 auto; border-radius:2rem; background:linear-gradient(135deg,rgba(47,74,58,.9),rgba(18,48,37,.92)); border:1px solid rgba(243,235,208,.18); }
+.writing .article { border-radius:1.5rem; background:rgba(243,235,208,.07); backdrop-filter:blur(14px); }
+.contact { width:100%; margin:0; border:0; border-radius:0; box-shadow:none; background:linear-gradient(135deg,#F3EBD0,#D9D0B4); }
+footer { width:100%; margin:0; padding:2rem max(6vw,32px); background:#0A1B14; }
+
+@keyframes ambient-shift { to { filter:hue-rotate(8deg); background-position:12% 16%,80% 48%,0 0; } }
+@keyframes halo-spin { to { transform:rotate(360deg); } }
+@keyframes orbit { to { transform:rotate(360deg); } }
+@keyframes orbit-reverse { to { transform:rotate(-360deg); } }
+@media(max-width:800px){
+  main{padding:0}.hero{padding:8rem 1.4rem 6rem}.hero-meta{left:1.4rem;right:1.4rem;bottom:1.4rem}.hero::before{left:1.4rem;bottom:1.25rem}.portrait-stage{width:min(88vw,27rem);height:min(88vw,27rem)}
+  .section{padding:4.5rem 1.4rem}.section-head{margin-bottom:2.5rem}.project-card,.project-card:first-child,.project-card:nth-child(2),.project-card:nth-child(3){grid-column:auto}.security{border-radius:1.25rem}
+}
+@media(prefers-reduced-motion:reduce){body::before,.hero::after,.hero-skill-cloud::before,.hero-skill-cloud::after{animation:none}.project-card{transition:none}}
