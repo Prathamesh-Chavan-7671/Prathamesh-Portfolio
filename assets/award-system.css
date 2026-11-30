@@ -1,0 +1,76 @@
+/* Shared art direction for every non-home route. */
+body:not(.appshell) {
+  background: #D8D1BD;
+  color: #2F4A3A;
+  background-image: radial-gradient(circle at 12% 4%, rgba(255,255,255,.76), transparent 25%), radial-gradient(circle at 88% 42%, rgba(47,74,58,.12), transparent 37%), repeating-linear-gradient(112deg, rgba(47,74,58,.022) 0 1px, transparent 1px 5px);
+}
+
+body:not(.appshell) .nv { padding-top: 8px; }
+body:not(.appshell) .nvin { width: min(1160px, calc(100% - 24px)); border-radius: 0; padding: .45rem .6rem; background: rgba(36,70,56,.95); border-color: rgba(243,235,208,.36); box-shadow: 8px 9px 0 rgba(34,42,31,.18); }
+body:not(.appshell) .brand, body:not(.appshell) .links a { color: #F3EBD0; }
+body:not(.appshell) .links a[aria-current=page] { background: #F3EBD0; color: #2F4A3A; border-radius: 0; }
+body:not(.appshell) .links a:hover { background: rgba(243,235,208,.13); }
+body:not(.appshell) .mono { border-radius: 0; background: #F3EBD0; color: #2F4A3A; }
+body:not(.appshell) .go { border-radius: 0; background: #D9B26B; color: #1E3428; }
+
+body:not(.appshell) main { padding: 5.75rem 1.2rem 1.2rem; }
+body:not(.appshell) .ahero { width: min(1180px, 100%); margin: 0 auto 1.2rem; padding: clamp(4rem, 8vw, 7.5rem) 0 clamp(3rem, 5vw, 5rem); border: 1px solid rgba(47,74,58,.34); background: linear-gradient(135deg,#244638,#16382E); box-shadow: 10px 11px 0 rgba(34,42,31,.2); }
+body:not(.appshell) .ahero::before { content: "PORTFOLIO / FIELD NOTES"; position: absolute; top: 1.25rem; left: clamp(1.2rem,4vw,2.5rem); color: rgba(243,235,208,.62); font-size: .7rem; font-weight: 800; letter-spacing: .14em; }
+body:not(.appshell) .ahero:after { border-radius: 0; transform: rotate(32deg); }
+body:not(.appshell) .ahero h1 { max-width: 12ch; font-size: clamp(3.2rem, 8vw, 7.4rem); letter-spacing: -.075em; }
+body:not(.appshell) .ahero .lede { max-width: 55ch; font-size: clamp(1rem,1.4vw,1.16rem); }
+body:not(.appshell) .crumbs { font-weight: 700; letter-spacing: .04em; }
+
+body:not(.appshell) .abody { width: min(1180px, 100%); margin: 0 auto 1.2rem; padding: clamp(2.5rem,6vw,5.5rem) 0; border: 1px solid rgba(47,74,58,.3); background: #2F4A3A; box-shadow: 10px 11px 0 rgba(34,42,31,.17); }
+body:not(.appshell) .abody .wrap { max-width: none; }
+body:not(.appshell) h2 { letter-spacing: -.06em; }
+
+body:not(.appshell) .plist { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:1.2rem; }
+body:not(.appshell) .plist > li { grid-column:span 6; }
+body:not(.appshell) .plist > li:first-child { grid-column:span 7; }
+body:not(.appshell) .plist > li:nth-child(2) { grid-column:span 5; }
+body:not(.appshell) .plist > li:nth-child(3) { grid-column:3 / span 8; }
+body:not(.appshell) .postcard { height:100%; padding:0; overflow:hidden; border-radius:0; background:#244638; box-shadow:7px 8px 0 rgba(11,31,22,.3); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+body:not(.appshell) .postcard:hover { transform:translate(-4px,-5px); box-shadow:11px 13px 0 rgba(11,31,22,.3); border-color:#D9B26B; }
+body:not(.appshell) .postcard .pthumb { display:block; width:100%; height:clamp(13rem,24vw,19rem); margin:0 0 1.45rem; border-radius:0; object-fit:cover; background:#D8D1BD; }
+body:not(.appshell) .postcard small, body:not(.appshell) .postcard h2, body:not(.appshell) .postcard h3, body:not(.appshell) .postcard p, body:not(.appshell) .postcard .more { margin-left:1.5rem; margin-right:1.5rem; }
+body:not(.appshell) .postcard small { color:#D9B26B; }
+body:not(.appshell) .postcard h2, body:not(.appshell) .postcard h3 { color:#F3EBD0; }
+body:not(.appshell) .postcard p { color:rgba(243,235,208,.75); }
+body:not(.appshell) .postcard .more { display:block; margin-bottom:1.5rem; color:#F3EBD0; }
+
+body:not(.appshell) .nums { gap:1px; background:rgba(243,235,208,.25); }
+body:not(.appshell) .nums > div { background:#244638; padding:1.6rem; }
+body:not(.appshell) .nums b { color:#D9B26B; }
+body:not(.appshell) .xps { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:1.2rem; }
+body:not(.appshell) .xp { grid-column:span 5; border-radius:0; background:#244638; box-shadow:7px 8px 0 rgba(11,31,22,.25); }
+body:not(.appshell) .xp.wide { grid-column:span 7; }
+body:not(.appshell) .xp h3 { font-size:clamp(1.4rem,2.3vw,2.15rem); color:#F3EBD0; }
+body:not(.appshell) .xp h4 { color:#D9B26B; }
+
+body:not(.appshell) .skill-cloud.is-sphere { margin-bottom:3.5rem; }
+body:not(.appshell) .find { padding:1rem; border:1px solid rgba(243,235,208,.25); background:#244638; }
+body:not(.appshell) .bento { gap:1.1rem; }
+body:not(.appshell) .bento .cat { border-radius:0; box-shadow:6px 7px 0 rgba(11,31,22,.26); }
+
+body:not(.appshell) .prose { color:#F3EBD0; }
+body:not(.appshell) .prose > * { max-width:74ch; }
+body:not(.appshell) .prose h2 { margin-top:4rem; color:#F3EBD0; }
+body:not(.appshell) .prose h3 { color:#D9B26B; }
+body:not(.appshell) .prose blockquote, body:not(.appshell) .takeaways, body:not(.appshell) .toc, body:not(.appshell) .cta { border-radius:0; box-shadow:7px 8px 0 rgba(11,31,22,.25); }
+body:not(.appshell) .pshot { border-radius:0; border:1px solid rgba(243,235,208,.34); box-shadow:9px 10px 0 rgba(11,31,22,.26); }
+body:not(.appshell) .tags li { border-radius:0; }
+body:not(.appshell) .tw { border-radius:0; border-color:rgba(243,235,208,.28); }
+body:not(.appshell) .dt th { background:#D9B26B; color:#1E3428; }
+body:not(.appshell) .dt td { background:rgba(243,235,208,.05); }
+body:not(.appshell) .lab { border-radius:0; box-shadow:8px 9px 0 rgba(11,31,22,.25); }
+body:not(.appshell) .lab input, body:not(.appshell) .lab button { border-radius:0; }
+
+body:not(.appshell) footer { width:min(1180px, calc(100% - 2.4rem)); margin:0 auto 1.2rem; border-top:0; background:#244638; box-shadow:8px 9px 0 rgba(34,42,31,.18); }
+
+@media (max-width: 760px) {
+  body:not(.appshell) main { padding:4.8rem .6rem .6rem; }
+  body:not(.appshell) .ahero, body:not(.appshell) .abody { margin-bottom:.6rem; }
+  body:not(.appshell) .plist > li, body:not(.appshell) .plist > li:first-child, body:not(.appshell) .plist > li:nth-child(2), body:not(.appshell) .plist > li:nth-child(3), body:not(.appshell) .xp, body:not(.appshell) .xp.wide { grid-column:span 12; }
+  body:not(.appshell) footer { width:calc(100% - 1.2rem); margin-bottom:.6rem; }
+}
