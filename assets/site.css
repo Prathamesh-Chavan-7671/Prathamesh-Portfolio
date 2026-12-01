@@ -12,7 +12,7 @@
 .mlist a { font: var(--heading-5); text-decoration: none; }
 .mlist a[aria-current] { color: var(--accent); }
 .pg { position: fixed; inset: 0 0 auto; z-index: 5; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; }
-.ahero { padding: 8rem 0 3rem; background: var(--surface); }
+.ahero { padding: 8rem 0 3rem; background: rgb(31 31 31 / 46%); }
 .ahero .wrap { display: grid; gap: 1rem; }
 .crumbs ol, .meta, .tags { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem .75rem; margin: 0; padding: 0; list-style: none; color: var(--muted); font: var(--caption-1); }
 .crumbs li + li::before { content: '/'; padding-right: .75rem; }

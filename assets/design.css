@@ -76,3 +76,33 @@ button:active, .button:active, .go:active, .navcta:active { transform: translate
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+body { isolation: isolate; }
+body::before, body::after {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  inset: -15%;
+  pointer-events: none;
+}
+body::before {
+  background:
+    radial-gradient(ellipse at 20% 23%, rgb(117 80 210 / 34%), transparent 43%),
+    radial-gradient(ellipse at 85% 75%, rgb(18 148 123 / 30%), transparent 45%);
+  animation: ambient-drift 24s var(--ease) infinite alternate;
+}
+body::after {
+  background: radial-gradient(ellipse at 80% 25%, rgb(48 111 203 / 32%), transparent 45%);
+  animation: ambient-drift-secondary 31s var(--ease) infinite alternate;
+}
+@keyframes ambient-drift {
+  from { transform: translate3d(-4%, -3%, 0) scale(1); }
+  to { transform: translate3d(10%, 6%, 0) scale(1.1); }
+}
+@keyframes ambient-drift-secondary {
+  from { transform: translate3d(5%, -3%, 0) scale(1.05); }
+  to { transform: translate3d(-15%, 13%, 0) scale(1.15); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after { animation: none; }
+}
