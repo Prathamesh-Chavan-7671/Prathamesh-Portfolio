@@ -1,18 +1,18 @@
-(function(){
-var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
-var find=$('#find'),count=$('#count');
-find.addEventListener('input',function(e){
- var q=e.target.value.trim().toLowerCase(),m=0;
- $$('.chip').forEach(function(c){
-  var h=q&&c.textContent.toLowerCase().indexOf(q)>-1;
-  if(h)m++;
-  c.style.opacity=!q||h?1:.3;
-  c.style.background=h?'#1E4FD6':'';
-  c.style.color=h?'#F3F7FC':'';
- });
- count.textContent=q?(m?m+' match'+(m>1?'es':''):'No matches yet'):'';
+const search = document.getElementById('find');
+const count = document.getElementById('count');
+const chips = document.querySelectorAll('.chip');
+
+search.addEventListener('input', () => {
+  const query = search.value.trim().toLowerCase();
+  let matches = 0;
+  for (const chip of chips) {
+    const match = Boolean(query) && chip.textContent.toLowerCase().includes(query);
+    chip.classList.toggle('is-match', match);
+    if (match) matches++;
+  }
+
+  count.textContent = query ? (matches ? matches + ' match' + (matches === 1 ? '' : 'es') : 'No matches yet') : '';
 });
-})();
 
 const cloud = document.querySelector('.skill-cloud');
 const cloudMotion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
