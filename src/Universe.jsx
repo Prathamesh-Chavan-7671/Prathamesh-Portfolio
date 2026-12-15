@@ -1,14 +1,15 @@
 import { useLayoutEffect, useRef, useState } from 'react';
+import { PlanetArt, ProjectLink } from './PlanetArt.jsx';
 import Flight from './Flight.jsx';
 import './universe.css';
 
 const stations = [
-  { id: 'publishing', name: 'PharmInsights', place: 'Editorial station', color: '#d6a7ff', x: 28, y: 16 },
-  { id: 'lab', name: 'NRG LIMS', place: 'Research laboratory', color: '#73eedc', x: 71, y: 14 },
-  { id: 'bridge', name: 'BRIDGE', place: 'Innovation hub', color: '#78acff', x: 86, y: 47 },
-  { id: 'event', name: 'Event Gamification', place: 'Interactive arena', color: '#ff9770', x: 72, y: 79 },
-  { id: 'cards', name: 'Attendee Cards', place: 'Design studio', color: '#ffd783', x: 28, y: 81 },
-  { id: 'security', name: 'Cybersecurity', place: 'Security centre', color: '#e998cc', x: 14, y: 47 }
+  { id: 'publishing', name: 'PharmInsights', place: 'Knowledge Planet', preview: 'Follow a research article from submission to peer review.', color: '#d6a7ff', x: 28, y: 16 },
+  { id: 'lab', name: 'NRG LIMS', place: 'Research Planet', preview: 'Track lab supplies, samples and purchase approvals.', color: '#73eedc', x: 71, y: 14 },
+  { id: 'bridge', name: 'BRIDGE', place: 'Innovation Planet', preview: 'See how Mumbai Biocluster connects with industry partners.', color: '#78acff', x: 86, y: 47 },
+  { id: 'event', name: 'Event Gamification', place: 'Energy Planet', preview: 'Turn booth visits into quizzes and live rankings.', color: '#ff9770', x: 72, y: 79 },
+  { id: 'cards', name: 'Attendee Cards', place: 'Creative Planet', preview: 'Generate personalised participation cards for attendees.', color: '#ffd783', x: 28, y: 81 },
+  { id: 'security', name: 'Cybersecurity', place: 'Security Planet', preview: 'Trace a slow Android phone to eight security findings.', color: '#e998cc', x: 14, y: 47 }
 ];
 
 export default function Universe({ projects, reduced, menuOpen }) {
@@ -61,21 +62,25 @@ export default function Universe({ projects, reduced, menuOpen }) {
 
   const destinations = stations.map((item, i) => (
     <button type="button" key={item.id} data-destination={i}
-      className={'station planet-' + item.id + (active === i ? ' selected' : '')}
+      className={'station planet-' + item.id + (visited.includes(item.id) ? ' visited' : '') + (active === i ? ' selected' : '')}
       style={{
         '--x': item.x + 'cqw', '--y': item.y + 'cqh', '--planet': item.color,
         '--angle': (i - active) * 360 / stations.length + 'deg'
       }}
       onClick={indexMode ? () => explore(i) : undefined} aria-haspopup="dialog">
-      <span className="planet" aria-hidden="true" />
-      <span>{item.name}{visited.includes(item.id) && <span aria-label=" visited"> ✓</span>}</span>
+      <span className="planet" aria-hidden="true">{!indexMode && <PlanetArt id={item.id} />}</span>
+      <span>{item.name}{visited.includes(item.id) && <span aria-label=" visited"> ✓</span>}
+        {!indexMode && <small>{item.place}</small>}
+      </span>
+      {!indexMode && <span className="planet-preview">{item.preview}<strong>Explore planet &rarr;</strong></span>}
       {indexMode && <small>{item.place}</small>}
     </button>
   ));
 
   return <section className={active !== null && !indexMode && !returning ? 'universe exploring' : 'universe'} id="work" aria-label="Engineering universe">
     <div className="universe-bar">
-      <span>Engineering universe</span>
+      <span>Every project is a world of its own.</span>
+      <small>Pilot your spaceship through my engineering universe. Explore what I built, the problems I solved and the technology behind each project.</small>
       <button onClick={() => setIndexMode(!indexMode)}>{indexMode ? 'Fly spaceship' : 'Project index'}</button>
     </div>
     {indexMode ? <div className="station-list">{destinations}</div> :
@@ -93,7 +98,9 @@ export default function Universe({ projects, reduced, menuOpen }) {
       {!indexMode && <span className="pilot-help">WASD or arrows to fly · Drag to steer · Select a planet to land</span>}
       <a href="work/">View all projects</a>
     </div>
-    <dialog className={'station-panel' + (indexMode ? '' : ' landing') + (returning ? ' returning' : '')}
+    {station && !indexMode && !returning &&
+      <ProjectLink key={station.id} dialog={dialog} color={station.color} reduced={reduced} />}
+    <dialog style={{ '--planet': station?.color }} className={'station-panel' + (indexMode ? '' : ' landing') + (returning ? ' returning' : '')}
       ref={dialog} onClose={() => { setActive(null); setReturning(false); }}
       onCancel={event => { event.preventDefault(); closeProject(); }}
       aria-labelledby="station-title" onClick={event => {
@@ -102,7 +109,7 @@ export default function Universe({ projects, reduced, menuOpen }) {
         if (event.key === 'ArrowLeft') explore(active - 1);
         if (event.key === 'ArrowRight') explore(active + 1);
       }}>
-      {station && <div key={station.id} style={{ '--planet': station.color }}>
+      {station && <div key={station.id}>
         <header><span>{station.place}</span><button onClick={closeProject}>Close</button></header>
         <h2 id="station-title" tabIndex={-1}>{station.name}</h2>
         {project && <>
