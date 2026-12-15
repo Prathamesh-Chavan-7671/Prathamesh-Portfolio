@@ -10,6 +10,7 @@ import { PortfolioSearch, ContactForm } from './PortfolioTools.jsx';
 import './studio.css';
 import Universe from './Universe.jsx';
 import './edition.css';
+import '../assets/observatory.css';
 
 const PortraitAura = React.lazy(() => import('./PortraitAura.jsx'));
 
@@ -50,7 +51,7 @@ function App() {
     syncMotion();
     return () => preference.removeEventListener('change', syncMotion);
   }, []);
-  const [view, setView] = useState('Universe');
+
   const [group, setGroup] = useState('All');
   const [light, setLight] = useState(() => document.documentElement.dataset.theme === 'light');
   function toggleTheme() {
@@ -95,6 +96,7 @@ function App() {
         <span className="ic" aria-hidden="true"><i /><i /><i /></span>
       </button>
       <div id="home-menu" className={'navlinks' + (menuOpen ? ' open' : '')}>
+        <a href="#profile" onClick={() => setMenuOpen(false)}>About</a>
         <a href="#work" onClick={() => setMenuOpen(false)}>Work</a>
         <a href="#experience" onClick={() => setMenuOpen(false)}>Experience</a>
         <a href="#security" onClick={() => setMenuOpen(false)}>Security</a>
@@ -104,14 +106,11 @@ function App() {
       </div>
     </nav>
     <main id="main" tabIndex={-1} inert={menuOpen ? "" : undefined}>
-    <section className="hero" id="top"><div className="hero-copy"><motion.p variants={rise} initial={reduced ? false : "hidden"} animate="show" className="eyebrow">Full-stack engineer · Mumbai, India</motion.p><motion.h1 variants={rise} initial={reduced ? false : "hidden"} animate="show" transition={{ delay: .08 }}>Production<br />platforms,<br /><em>built to hold up.</em></motion.h1><motion.p variants={rise} initial={reduced ? false : "hidden"} animate="show" transition={{ delay: .16 }} className="lede">I design and ship web software from interface to deployment, with security-minded engineering built in from the start.</motion.p><motion.div variants={rise} initial={reduced ? false : "hidden"} animate="show" transition={{ delay: .24 }} className="hero-actions"><a className="button primary" href="#contact">Start a project</a><a className="textlink" href="#work">Explore selected work</a><a className="textlink" href="mailto:prathameshchavan8652@gmail.com?subject=Resume%20request">Request r&eacute;sum&eacute;</a></motion.div></div><motion.div className="portrait-stage" initial={reduced ? false : { opacity: 0, scale: .94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .75, delay: .16, ease: easing }}><div className="stage-view">
-        {view === 'Universe' ? <Universe projects={projects} light={light} reduced={reduced} /> : <><Suspense fallback={null}>{!reduced && <PortraitAura />}</Suspense><HeroSkillCloud /></>}
-      </div>
-      <div className="choices switcher" aria-label="Hero display">
-        {['Universe', 'Skills'].map(option =>
-          <button key={option} aria-pressed={view === option} onClick={() => setView(option)}>{option}</button>
-        )}
-      </div><div className="portrait-glass"><span>BUILD</span><span>SHIP</span><span>SECURE</span></div></motion.div><div className="hero-meta"><span>Available for new work</span><span>Next.js · PostgreSQL · Docker</span></div></section>
+    <Universe projects={projects} reduced={reduced} menuOpen={menuOpen} />
+    <section className="hero" id="profile"><div className="hero-copy"><motion.p variants={rise} initial={reduced ? false : "hidden"} animate="show" className="eyebrow">Full-stack engineer · Mumbai, India</motion.p><motion.h1 variants={rise} initial={reduced ? false : "hidden"} animate="show" transition={{ delay: .08 }}>Production<br />platforms,<br /><em>built to hold up.</em></motion.h1><motion.p variants={rise} initial={reduced ? false : "hidden"} animate="show" transition={{ delay: .16 }} className="lede">I design and ship web software from interface to deployment, with security-minded engineering built in from the start.</motion.p><motion.div variants={rise} initial={reduced ? false : "hidden"} animate="show" transition={{ delay: .24 }} className="hero-actions"><a className="button primary" href="#contact">Start a project</a><a className="textlink" href="#work">Explore selected work</a><a className="textlink" href="mailto:prathameshchavan8652@gmail.com?subject=Resume%20request">Request r&eacute;sum&eacute;</a></motion.div></div><motion.div className="portrait-stage" initial={reduced ? false : { opacity: 0, scale: .94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .75, delay: .16, ease: easing }}><div className="stage-view">
+        <Suspense fallback={null}>{!reduced && <PortraitAura />}</Suspense>
+        <HeroSkillCloud />
+      </div></motion.div><div className="hero-meta"><span>Available for new work</span><span>Next.js · PostgreSQL · Docker</span></div></section>
     <section className="section work" id="work"><div className="section-head"><p>01 / Selected work</p><motion.h2 className="work-statement" initial="muted" whileInView="readable" viewport={{ once: true, amount: .5 }} aria-label="Work that makes complex operations feel straightforward.">{'Work that makes complex operations feel straightforward.'.split(' ').map((word, index) => <React.Fragment key={word}><motion.span aria-hidden="true" variants={{ muted: { opacity: reduced ? 1 : .32 }, readable: { opacity: 1, transition: { delay: reduced ? 0 : index * .06, duration: reduced ? 0 : .5, ease: easing } } }}>{word}</motion.span>{' '}</React.Fragment>)}</motion.h2><a className="textlink" href="work/">View all projects</a></div><nav className="work-index" aria-label="Browse projects by task">
       {projects.map(project => (
         <a key={project.graphic} href={'#project-' + project.graphic}>

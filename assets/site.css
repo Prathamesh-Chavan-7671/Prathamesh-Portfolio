@@ -1,4 +1,5 @@
 @import "./design.css";
+@import "./observatory.css";
 
 .wrap { width: min(100% - 2 * var(--gutter), 80rem); margin-inline: auto; }
 .nv { position: fixed; inset: 1rem 0 auto; z-index: 4; display: grid; justify-items: center; pointer-events: none; }

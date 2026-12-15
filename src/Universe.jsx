@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import Orbit from './Orbit.jsx';
+import Flight from './Flight.jsx';
 import './universe.css';
 
 const stations = [
@@ -21,7 +21,7 @@ function CardPreview() {
   </div>;
 }
 
-export default function Universe({ projects, reduced, light }) {
+export default function Universe({ projects, reduced, menuOpen }) {
   const [indexMode, setIndexMode] = useState(false);
   const [active, setActive] = useState(null);
   const [visited, setVisited] = useState(() => {
@@ -53,31 +53,37 @@ export default function Universe({ projects, reduced, light }) {
     panel.querySelector('h2').focus({ preventScroll: true });
   }, [active]);
 
-  return <section className="universe" aria-label="Engineering universe">
+  const destinations = stations.map((item, i) => (
+    <button type="button" key={item.id} data-destination={i}
+      className={'station planet-' + item.id}
+      style={{ '--x': item.x + '%', '--y': item.y + '%', '--planet': item.color }}
+      onClick={indexMode ? () => explore(i) : undefined} aria-haspopup="dialog">
+      <span className="planet" aria-hidden="true" />
+      <span>{item.name}{visited.includes(item.id) && <span aria-label=" visited"> ✓</span>}</span>
+      {indexMode && <small>{item.place}</small>}
+    </button>
+  ));
+
+  return <section className="universe" id="top" aria-label="Engineering universe">
     <div className="universe-bar">
       <span>Engineering universe</span>
-      <button onClick={() => setIndexMode(!indexMode)}>{indexMode ? 'Show map' : 'Project index'}</button>
+      <button onClick={() => setIndexMode(!indexMode)}>{indexMode ? 'Fly spaceship' : 'Project index'}</button>
     </div>
-    <div className={indexMode ? 'station-list' : 'star-chart'}>
-      {!indexMode && <>
+    {indexMode ? <div className="station-list">{destinations}</div> :
+      <Flight paused={active !== null || menuOpen} reduced={reduced} land={explore}>
         <div className="star-dust" aria-hidden="true">
-          {Array.from({length: 94}, (_, i) => <i key={i} style={{
+          {Array.from({ length: 320 }, (_, i) => <i key={i} style={{
             left: ((i * 137.51) % 100) + '%', top: ((i * i * 1.73) % 100) + '%',
             opacity: .18 + (i % 7) / 12
           }} />)}
         </div>
-        <Orbit light={light} reduced={reduced} />
-      </>}
-      {stations.map((item, i) => <button type="button" key={item.id}
-        className={'station planet-' + item.id}
-        style={{ '--x': item.x + '%', '--y': item.y + '%', '--planet': item.color }}
-        onClick={() => explore(i)} aria-haspopup="dialog">
-        <span className="planet" aria-hidden="true" />
-        <span>{item.name}{visited.includes(item.id) && <span aria-label=" visited"> ✓</span>}</span>
-        {indexMode && <small>{item.place}</small>}
-      </button>)}
+        {destinations}
+      </Flight>}
+    <div className="universe-bar legend">
+      <span aria-live="polite">{visited.length} / 6 visited</span>
+      {!indexMode && <span className="pilot-help">WASD or arrows to fly · Drag to steer · Select a planet to land</span>}
+      <a href="#profile">View portfolio</a>
     </div>
-    <div className="universe-bar legend"><span>Select a destination</span><span>{visited.length} / 6 visited</span></div>
     <dialog className="station-panel" ref={dialog} onClose={() => setActive(null)}
       aria-labelledby="station-title" onClick={event => {
         if (event.target === dialog.current) dialog.current.close();

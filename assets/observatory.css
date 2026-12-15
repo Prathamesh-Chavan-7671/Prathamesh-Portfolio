@@ -1,0 +1,98 @@
+html:root {
+  --bg: #080d19;
+  --surface: #10192b;
+  --raised: #1b2940;
+  --line: #31435e;
+  --ink: #f2f5ff;
+  --muted: #b2bfd6;
+  --accent: #90ede1;
+  --nav-bg: rgb(9 15 29 / 91%);
+}
+html:root[data-theme="light"] {
+  --bg: #f3f6ff;
+  --surface: #fff;
+  --raised: #dfeafa;
+  --line: #bccbe1;
+  --ink: #15213f;
+  --muted: #435471;
+  --accent: #00645e;
+  --nav-bg: rgb(250 252 255 / 95%);
+}
+body .nav, body .nvin {
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: var(--nav-bg);
+  backdrop-filter: blur(18px);
+}
+body .nav::before { display: none; }
+body .nav .mono, body .nvin .mono, body .author .mono {
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+body .navlinks .navcta, body .nvin .go { background: var(--accent); color: var(--bg); }
+body .ahero, #profile.hero {
+  background: radial-gradient(ellipse at 85% 30%, #755abc26, transparent 52%),
+              radial-gradient(ellipse at 0 95%, #2782a626, transparent 50%);
+}
+#profile.hero { width: 100%; padding-inline: 5%; min-height: auto; }
+#profile.hero h1 { font-size: clamp(3rem,6.5vw,7rem); }
+body .ahero { padding-block: 9rem 4rem; border-bottom: 1px solid var(--line); }
+body .ahero h1, body .work-statement, body .section-head h2 {
+  color: var(--ink);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+body .ahero .lede { max-width: 58ch; }
+body .crumbs ol, body .section-head > p, body .meta, body .project-card-content > p {
+  font-size: .875rem;
+  font-weight: 500;
+  letter-spacing: .035em;
+}
+body .abody { padding-block: 3rem 5rem; }
+body .wrap { max-width: 76rem; }
+body .project-visual, body .postcard, body .cat, body .lab, body .xp,
+body .toc, body .takeaways, body .author, body .article, body .security, body .cta {
+  border-radius: 1.25rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+body .project-visual { background: radial-gradient(ellipse at top, var(--glow),var(--surface) 82%); }
+.sage { --glow: #906fc8; }
+.moss { --glow: #348c82; }
+.cream { --glow: #bc6942; }
+.forest { --glow: #476eb9; }
+body .project-visual > span { color: var(--ink); }
+body .postcard, body .xp, body .cat { padding: clamp(1.25rem,3vw,2.5rem); }
+body .postcard:hover, body .article:hover, body .credential-card:hover { border-color: var(--accent); }
+body .prose { font-size: 1.125rem; line-height: 1.7; }
+body .prose h2 { letter-spacing: -.04em; }
+body .prose h3, body .xp h4, body .cat h3 small { color: var(--accent); }
+body .toc { top: 7rem; max-height: calc(100dvh - 8rem); overflow-y: auto; }
+body .skill-cloud.is-sphere { background: radial-gradient(circle, #607ad538, transparent 70%); }
+body .find input, body .lab input, body .lab button, body .chip, body .tags > * { border-radius: .75rem; }
+body .nums > div, body .proof > div { background: var(--surface); border-radius: 1rem; }
+body .proof { padding: 1rem 0; gap: .5rem; }
+body .proof strong, body .nums b { font-weight: 500; }
+body .timeline article, body .credential-card { padding: 1.5rem 1rem; border-top: 1px solid var(--line); }
+body .credential-mark { border-radius: 50%; border: 1px solid var(--line); }
+body .contact { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+body .contact > p, body .contact a, body .contact a:hover { color: var(--accent); }
+body .contact :focus-visible { outline-color: var(--accent); }
+body .enquiry button { background: var(--accent); color: var(--bg); }
+body .home-footer, body .fw { padding-block: 2rem; border-top: 1px solid var(--line); }
+@media (min-width:761px) and (max-width:990px) {
+  body .nav .brand span { display: none; }
+  body .navlinks a, body .theme-button { padding-inline: .5rem; }
+}
+@media (max-width:760px) {
+  body .ahero { padding-block: 7rem 2rem; }
+  body .abody { padding-block: 2rem 3rem; }
+  body .prose { font-size: 1rem; }
+  body .toc { max-height: none; }
+  body .navlinks.open { background: var(--bg); }
+  body .nav { backdrop-filter: none; }
+  body .proof strong { font-size: 1.875rem; }
+}
