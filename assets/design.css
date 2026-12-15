@@ -106,3 +106,32 @@ body::after {
 @media (prefers-reduced-motion: reduce) {
   body::before, body::after { animation: none; }
 }
+
+:root {
+  --bg: #0b101c;
+  --surface: #141c2c;
+  --raised: #202c40;
+  --line: #34435b;
+  --accent: #89f2d1;
+  --muted: #bac7dc;
+  --nav-bg: rgb(13 20 35 / 88%);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f9ff;
+  --surface: #fff;
+  --raised: #e5edf7;
+  --line: #bdcce1;
+  --accent: #006451;
+  --muted: #394b67;
+  --ink: #101a30;
+  --nav-bg: rgb(255 255 255 / 94%);
+}
+[data-theme="light"] body::before, [data-theme="light"] body::after { opacity: .32; }
+[data-theme="light"] :is(.hero, .ahero) h1 { background-image: linear-gradient(95deg, #101a30, #384f80); }
+[data-theme="light"] .ahero { background: transparent; }
+[data-theme="light"] .skill-cloud img { filter: none; }
+@media (prefers-reduced-motion: no-preference) {
+  body::before, body::after { animation-timing-function: ease-in-out; animation-duration: 14s; }
+  body::after { animation-delay: -7s; animation-duration: 19s; }
+}

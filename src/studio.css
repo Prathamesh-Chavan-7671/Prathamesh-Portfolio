@@ -1,0 +1,65 @@
+.hero, .section, .proof, .finder, .contact, .home-footer { max-width: 76rem; }
+.hero { gap: 1rem 2rem; }
+.hero h1 { background-image: linear-gradient(110deg, #fff 28%, #b2c8ff); }
+.hero h1 em { -webkit-text-fill-color: var(--accent); }
+.portrait-stage { padding: 0; gap: .5rem; background: transparent; border: none; overflow: visible; }
+.stage-view { display: grid; place-items: center; position: relative; width: 100%; aspect-ratio: 1.22; }
+.room, .studio { position: absolute; inset: 0; width: 100%; height: 100%; }
+.room { background: url('/assets/isometric-developer-room.png') center / contain no-repeat; }
+.room:has(.studio[style*="opacity: 1"]) { background: none; }
+.studio { touch-action: pan-y; }
+.portrait-glass { background: transparent; justify-content: center; gap: 2rem; color: var(--muted); font-size: .75rem; }
+.stage-view .hero-skill-cloud { width: 80%; }
+.stage-view .hero-skill-cloud.is-sphere { width: min(80%, 25rem); }
+.choices, .demo-body, .enquiry, .enquiry label { display: flex; flex-wrap: wrap; gap: .5rem; }
+.choices { margin-bottom: 1rem; }
+.switcher { justify-self: center; margin: 0; border-radius: 1rem; padding: .25rem; border: 1px solid var(--line); background: var(--nav-bg); }
+.choices button, .demo button, .theme-button, .enquiry button {
+  background: var(--raised); color: var(--ink); border: 1px solid var(--line);
+  padding: .5rem .75rem; font: var(--button-sm); border-radius: .75rem;
+}
+.choices button[aria-pressed=true], .demo button:hover, .choices button:hover, .theme-button:hover { background: var(--accent); color: var(--bg); }
+.demo button:disabled { opacity: .5; cursor: default; }
+.proof { grid-template-columns: repeat(7,minmax(0,1fr)); }
+.proof > div { padding: 1rem; align-content: start; }
+.proof span { font: var(--caption-1); }
+.finder, .demo { margin: 1.5rem auto 0; background: var(--surface); border-radius: 1rem; padding: 1.5rem; border: 1px solid var(--line); }
+.finder { width: min(100% - 2 * var(--gutter),76rem); }
+.finder summary { cursor: pointer; font-weight: 600; }
+.finder a, .finder input, .demo .choices { display: block; margin-top: 1rem; }
+.demo .choices { display: flex; }
+.demo-body, .enquiry, .enquiry label { flex-direction: column; align-items: flex-start; gap: .75rem; }
+.demo-body { border-radius: .75rem; background: var(--bg); padding: 1.5rem; }
+.demo-body > div, .enquiry label, .demo label { width: 100%; }
+.demo input, .finder input, .enquiry input, .enquiry textarea {
+  display: block; width: min(100%, 36rem); font: inherit; padding: .75rem;
+  color: var(--ink); border-radius: .5rem; border: 1px solid var(--line); background: var(--surface); accent-color: var(--accent);
+}
+.demo meter { display: block; width: 100%; height: 1.5rem; }
+.demo .pass { max-width: 22rem; padding: 2rem; background: var(--accent); color: var(--bg); border-radius: 1rem; overflow-wrap: anywhere; }
+.enquiry { width: min(100%,36rem); }
+.enquiry :focus-visible { outline-color: var(--bg); }
+.timeline { position: relative; padding-left: 1.5rem; border-left: 1px solid var(--line); }
+.timeline article { position: relative; }
+.timeline article::before { content: ''; position: absolute; left: -1.9rem; top: 1.5rem; width: .75rem; height: .75rem; border-radius: 50%; background: var(--accent); }
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .project-card { transition: rotate .5s var(--ease); }
+  .project-card:hover { rotate: 1 1 0 4deg; }
+  .project-grid { perspective: 80rem; }
+  .button { transition: transform .5s var(--ease); }
+  .button:hover { transform: translateY(-3px); }
+}
+@media (max-width: 1050px) {
+  .proof { grid-template-columns: repeat(4,minmax(0,1fr)); }
+}
+@media (max-width: 900px) and (min-width:761px) {
+  .nav .brand span { display:none; }
+  .navlinks a { padding-inline:.5rem; }
+}
+@media (max-width: 760px) {
+  .proof { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .stage-view { aspect-ratio: 1.15; }
+  .demo, .demo-body, .finder { padding: 1rem; }
+  .hero, .contact { overflow-wrap: anywhere; }
+  .navlinks { overflow-y:auto; max-height:calc(100dvh - 5rem); }
+}
