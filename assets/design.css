@@ -87,12 +87,12 @@ body::before, body::after {
 }
 body::before {
   background:
-    radial-gradient(ellipse at 20% 23%, rgb(117 80 210 / 34%), transparent 43%),
-    radial-gradient(ellipse at 85% 75%, rgb(18 148 123 / 30%), transparent 45%);
+    radial-gradient(ellipse at 20% 23%, rgb(99 57 156 / 15%), transparent 43%),
+    radial-gradient(ellipse at 85% 75%, rgb(176 65 41 / 10%), transparent 45%);
   animation: ambient-drift 24s var(--ease) infinite alternate;
 }
 body::after {
-  background: radial-gradient(ellipse at 80% 25%, rgb(48 111 203 / 32%), transparent 45%);
+  background: radial-gradient(ellipse at 80% 25%, rgb(129 57 91 / 12%), transparent 45%);
   animation: ambient-drift-secondary 31s var(--ease) infinite alternate;
 }
 @keyframes ambient-drift {
@@ -108,13 +108,13 @@ body::after {
 }
 
 :root {
-  --bg: #0b101c;
-  --surface: #141c2c;
-  --raised: #202c40;
-  --line: #34435b;
-  --accent: #89f2d1;
-  --muted: #bac7dc;
-  --nav-bg: rgb(13 20 35 / 88%);
+  --bg: #100f12;
+  --surface: #19181c;
+  --raised: #252328;
+  --line: #3b383e;
+  --accent: #ff966f;
+  --muted: #c0bbc2;
+  --nav-bg: rgb(16 15 18 / 88%);
 }
 :root[data-theme="light"] {
   color-scheme: light;
@@ -122,13 +122,13 @@ body::after {
   --surface: #fff;
   --raised: #e5edf7;
   --line: #bdcce1;
-  --accent: #006451;
+  --accent: #a53615;
   --muted: #394b67;
-  --ink: #101a30;
+  --ink: #201b20;
   --nav-bg: rgb(255 255 255 / 94%);
 }
 [data-theme="light"] body::before, [data-theme="light"] body::after { opacity: .32; }
-[data-theme="light"] :is(.hero, .ahero) h1 { background-image: linear-gradient(95deg, #101a30, #384f80); }
+[data-theme="light"] :is(.hero, .ahero) h1 { background-image: linear-gradient(95deg, #201b20, #384f80); }
 [data-theme="light"] .ahero { background: transparent; }
 [data-theme="light"] .skill-cloud img { filter: none; }
 @media (prefers-reduced-motion: no-preference) {

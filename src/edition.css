@@ -1,0 +1,143 @@
+.hero, .section, .proof, .finder, .contact, .home-footer {
+  width: min(90%, 94rem);
+  max-width: none;
+}
+.nav {
+  width: min(92%, 96rem);
+  justify-content: space-between;
+  background: transparent;
+  backdrop-filter: none;
+  border: 0;
+  padding: .75rem 1rem;
+}
+.nav::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 2rem;
+  background: var(--nav-bg);
+  backdrop-filter: blur(20px);
+}
+.nav .mono { background: var(--accent); color: var(--bg); border: none; border-radius: 50%; letter-spacing: -.06em; }
+.nav .brand { font-size: 1rem; letter-spacing: -.035em; }
+.navlinks .navcta, .hero .button, .button.secondary { border-radius: 2rem; padding: .75rem 1.25rem; }
+.navlinks .navcta { background: var(--ink); color: var(--bg); }
+.navlinks .navcta:hover { background: var(--accent); }
+.theme-button { border: 0; background: none; color: var(--muted); }
+.hero {
+  min-height: min(100svh, 68rem);
+  padding: 7rem 0 2rem;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  gap: 1rem 0;
+  align-content: center;
+}
+.hero-copy { position: relative; z-index: 1; }
+.hero .eyebrow, .section-head > p, .security > div:first-child > p:first-child, .contact > p {
+  font-size: .875rem;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.hero .eyebrow { color: var(--muted); }
+.hero h1, [data-theme="light"] .hero h1 {
+  max-width: none;
+  font-size: clamp(4rem, 7.9vw, 8rem);
+  line-height: .94;
+  letter-spacing: -.075em;
+  margin: 2rem 0;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  font-weight: 500;
+}
+.hero h1 em { display: inline-block; color: var(--accent); font-size: .83em; letter-spacing: -.07em; }
+.hero .lede { max-width: 43ch; }
+.hero-actions { gap: 1.5rem; margin-top: 2rem; }
+.textlink { text-decoration-thickness: 1px; text-underline-offset: .4em; }
+.portrait-stage { min-width: 0; gap: 0; }
+.stage-view { aspect-ratio: 1; }
+.orbit { width: 112%; height: auto; aspect-ratio: 1; position: absolute; max-width: none; }
+.switcher { position: relative; z-index: 1; background: transparent; border: 0; margin-top: -.5rem; gap: .25rem; }
+.switcher button { border: 0; border-radius: 2rem; background: transparent; color: var(--muted); }
+.switcher button[aria-pressed=true] { background: var(--raised); color: var(--ink); }
+.portrait-glass { display: none; }
+.hero-meta { border-top: 1px solid var(--line); padding-top: 1.5rem; margin-top: 1.5rem; }
+.section { padding-top: clamp(5rem, 9vw, 10rem); }
+.section-head { gap: 1.5rem; margin-bottom: 3rem; }
+.section-head h2, .security h2, .contact h2 {
+  font-weight: 500;
+  font-size: clamp(2.5rem, 5.2vw, 5rem);
+  line-height: 1.03;
+  letter-spacing: -.06em;
+  max-width: 21ch;
+}
+.work .section-head { grid-template-columns: 1fr auto; align-items: end; }
+.work .section-head p { grid-column: 1 / -1; }
+.project-grid { grid-template-columns: minmax(0,1fr); gap: 4rem; perspective: none; }
+.project-card, .project-card:hover { background: transparent; padding: 0; border: none; rotate: none; }
+.project-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 2.15;
+  border-radius: 1.5rem;
+  background: #c8bde5;
+  isolation: isolate;
+}
+.project-visual > span { position: absolute; color: #241e26; font-size: clamp(1.5rem,5vw,5rem); letter-spacing: -.06em; z-index: -1; }
+.moss .project-visual { background: #a6c9ba; }
+.cream .project-visual { background: #f2ae84; }
+.forest .project-visual { background: #adc5e6; }
+.project-visual img { position: absolute; top: 12%; width: 78%; height: auto; border-radius: .75rem; box-shadow: 0 2rem 5rem #241e2638; }
+.project-visual img[hidden] { display: none; }
+.project-card-content { display: grid; grid-template-columns: 1fr minmax(18rem, 35%) auto; gap: .5rem 2rem; align-items: center; padding: 1.5rem 0; }
+.project-card-content p { grid-column: 1 / -1; }
+.project-card-content h3 { font: var(--heading-3); letter-spacing: -.05em; }
+.project-card-content b, .project-card-content > span { margin: 0; }
+.demo { margin: 3rem 0 6rem; padding: clamp(1rem,4vw,4rem); }
+.proof { background: none; border-radius: 0; border-width: 1px 0; }
+.proof > div { background: none; padding: 2rem .5rem; }
+.proof strong { font: var(--heading-3); letter-spacing: -.05em; }
+.finder { border: none; border-radius: 0; padding: 1.5rem 0; background: none; }
+.experience, .writing { gap: 4rem; }
+.timeline { border: none; padding: 0; }
+.timeline article::before { display: none; }
+.timeline article, .credential-card { border-radius: 0; background: none; padding: 1.5rem 0; border-top: 1px solid var(--line); }
+.credential-grid { column-gap: 3rem; }
+.credential-card:hover { background: none; color: var(--accent); }
+.credentials .choices { margin-bottom: 2rem; }
+.credentials button { border-radius: 2rem; }
+.security { padding: clamp(1.5rem, 5vw, 5rem); margin-top: 6rem; }
+.article { padding: 2rem; gap: 1.5rem; }
+.article h3 { font: var(--heading-4); }
+.contact { padding: clamp(1.5rem, 5vw, 5rem); gap: 1.5rem; }
+.contact h2 { font-size: clamp(3rem, 8vw, 8rem); }
+.contact .enquiry { display: grid; width: 100%; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.enquiry button { justify-self: start; }
+@media (max-width: 1000px) {
+  .project-card-content { grid-template-columns: 1fr; }
+  .hero-actions { gap: 1rem; }
+  .experience, .writing { grid-template-columns: 1fr; gap: 2rem; }
+  .hero h1, [data-theme="light"] .hero h1 { font-size: 7.8vw; }
+}
+@media (max-width: 760px) {
+  .nav { padding: .5rem .75rem; }
+  .nav .brand { font-size: .875rem; }
+  .navlinks.open { display: flex; flex-direction: column; align-items: start; gap: 1rem; }
+  .hero { grid-template-columns: minmax(0,1fr); min-height: 0; padding-top: 7rem; }
+  .hero h1, [data-theme="light"] .hero h1 { font-size: min(15vw, 6rem); margin: 1.5rem 0; }
+  .hero .eyebrow { font-size: .75rem; }
+  .hero-actions { margin-top: 1.5rem; }
+  .hero .button { padding: .75rem 1rem; }
+  .stage-view { width: min(100%, 26rem); justify-self: center; }
+  .orbit { width: 106%; }
+  .work .section-head, .contact .enquiry { grid-template-columns: 1fr; }
+  .project-visual { aspect-ratio: 1.35; border-radius: .75rem; }
+  .project-visual img { width: 92%; top: 15%; }
+  .project-grid { gap: 2rem; }
+  .project-card-content h3 { font: var(--heading-4); }
+  .credential-grid, .security { grid-template-columns: minmax(0,1fr); }
+  .proof > div { padding: 1rem .5rem; }
+  .contact a { font-size: 1rem; }
+  .hero-meta { margin-top: 1rem; }
+}
