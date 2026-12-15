@@ -1,32 +1,16 @@
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 
 const directions = {
   ArrowUp: [0, -1], KeyW: [0, -1], ArrowDown: [0, 1], KeyS: [0, 1],
   ArrowLeft: [-1, 0], KeyA: [-1, 0], ArrowRight: [1, 0], KeyD: [1, 0]
 };
 
-export default function Flight({ children, paused, land, reduced, destination }) {
+export default function Flight({ children, paused, land, reduced }) {
   const field = useRef(null);
   const ship = useRef(null);
   const position = useRef({ x: .5, y: .5, angle: 0, dock: -1 });
   const onLand = useRef(land);
   onLand.current = land;
-
-  useLayoutEffect(() => {
-    if (destination === null || reduced) return;
-    const area = field.current;
-    const globe = area.querySelectorAll('.planet')[destination];
-    const bounds = area.getBoundingClientRect();
-    const planet = globe.getBoundingClientRect();
-    const dx = bounds.left + bounds.width / 2 - planet.left - planet.width / 2;
-    const dy = bounds.top + bounds.height / 2 - planet.top - planet.height / 2;
-    const zoom = Math.min(6, Math.min(bounds.width, bounds.height) * .83 / planet.width);
-    const approach = area.animate([
-      { transform: 'scale(1)' },
-      { transform: `scale(${zoom}) translate(${dx}px, ${dy}px)` }
-    ], { duration: 980, easing: 'cubic-bezier(.32,0,.14,1)', fill: 'forwards' });
-    return () => approach.cancel();
-  }, [destination, reduced]);
 
   useEffect(() => {
     if (paused) return;

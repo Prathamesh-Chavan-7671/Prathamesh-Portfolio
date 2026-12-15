@@ -13,6 +13,7 @@ const stations = [
 
 export default function Universe({ projects, reduced, menuOpen }) {
   const [indexMode, setIndexMode] = useState(false);
+  const [returning, setReturning] = useState(false);
   const [active, setActive] = useState(null);
   const [visited, setVisited] = useState(() => {
     try {
@@ -24,7 +25,19 @@ export default function Universe({ projects, reduced, menuOpen }) {
   const station = stations[active];
   const project = projects.find(item => item.graphic === station?.id);
 
+  function closeProject() {
+    if (indexMode || reduced) dialog.current.close();
+    else setReturning(true);
+  }
+
+  useLayoutEffect(() => {
+    if (!returning) return;
+    const timer = setTimeout(() => dialog.current.close(), 900);
+    return () => clearTimeout(timer);
+  }, [returning]);
+
   function explore(index) {
+    if (returning) return;
     const next = (index + stations.length) % stations.length;
     setActive(next);
     const id = stations[next].id;
@@ -39,7 +52,7 @@ export default function Universe({ projects, reduced, menuOpen }) {
     if (active === null) return;
     const panel = dialog.current;
     if (!panel.open) {
-      panel.classList.toggle('landing', !indexMode && !reduced);
+      if (!indexMode) panel.closest('#work').scrollIntoView({ block: 'start', behavior: 'instant' });
       panel.showModal();
     }
     panel.scrollTop = 0;
@@ -48,8 +61,11 @@ export default function Universe({ projects, reduced, menuOpen }) {
 
   const destinations = stations.map((item, i) => (
     <button type="button" key={item.id} data-destination={i}
-      className={'station planet-' + item.id}
-      style={{ '--x': item.x + '%', '--y': item.y + '%', '--planet': item.color }}
+      className={'station planet-' + item.id + (active === i ? ' selected' : '')}
+      style={{
+        '--x': item.x + 'cqw', '--y': item.y + 'cqh', '--planet': item.color,
+        '--angle': (i - active) * 360 / stations.length + 'deg'
+      }}
       onClick={indexMode ? () => explore(i) : undefined} aria-haspopup="dialog">
       <span className="planet" aria-hidden="true" />
       <span>{item.name}{visited.includes(item.id) && <span aria-label=" visited"> ✓</span>}</span>
@@ -57,13 +73,13 @@ export default function Universe({ projects, reduced, menuOpen }) {
     </button>
   ));
 
-  return <section className="universe" id="work" aria-label="Engineering universe">
+  return <section className={active !== null && !indexMode && !returning ? 'universe exploring' : 'universe'} id="work" aria-label="Engineering universe">
     <div className="universe-bar">
       <span>Engineering universe</span>
       <button onClick={() => setIndexMode(!indexMode)}>{indexMode ? 'Fly spaceship' : 'Project index'}</button>
     </div>
     {indexMode ? <div className="station-list">{destinations}</div> :
-      <Flight destination={active} paused={active !== null || menuOpen} reduced={reduced} land={explore}>
+      <Flight paused={active !== null || menuOpen} reduced={reduced} land={explore}>
         <div className="star-dust" aria-hidden="true">
           {Array.from({ length: 320 }, (_, i) => <i key={i} style={{
             left: ((i * 137.51) % 100) + '%', top: ((i * i * 1.73) % 100) + '%',
@@ -77,15 +93,17 @@ export default function Universe({ projects, reduced, menuOpen }) {
       {!indexMode && <span className="pilot-help">WASD or arrows to fly · Drag to steer · Select a planet to land</span>}
       <a href="work/">View all projects</a>
     </div>
-    <dialog className="station-panel" ref={dialog} onClose={() => setActive(null)}
+    <dialog className={'station-panel' + (indexMode ? '' : ' landing') + (returning ? ' returning' : '')}
+      ref={dialog} onClose={() => { setActive(null); setReturning(false); }}
+      onCancel={event => { event.preventDefault(); closeProject(); }}
       aria-labelledby="station-title" onClick={event => {
-        if (event.target === dialog.current) dialog.current.close();
+        if (event.target === dialog.current) closeProject();
       }} onKeyDown={event => {
         if (event.key === 'ArrowLeft') explore(active - 1);
         if (event.key === 'ArrowRight') explore(active + 1);
       }}>
       {station && <div key={station.id} style={{ '--planet': station.color }}>
-        <header><span>{station.place}</span><button onClick={() => dialog.current.close()}>Close</button></header>
+        <header><span>{station.place}</span><button onClick={closeProject}>Close</button></header>
         <h2 id="station-title" tabIndex={-1}>{station.name}</h2>
         {project && <>
           <img src={project.image} alt={project.title + ' preview'} onError={event => { event.currentTarget.hidden = true; }} />
