@@ -56,30 +56,17 @@
 }
 .flight-field .station:active { transform: translate(-50%, -42%) scale(.96); }
 .planet {
-  position: relative;
   display: block;
-  width: clamp(2rem, 8cqw, 3.75rem);
+  width: 3rem;
   aspect-ratio: 1;
   border-radius: 50%;
-  background:
-    radial-gradient(circle at 31% 22%, #fff9, transparent 22%),
-    radial-gradient(circle at 28% 26%, transparent 20%, #13092838 47%, #10091cef 78%),
-    repeating-linear-gradient(160deg, transparent 0 9%, #ffffff28 10% 13%, transparent 15% 17%),
-    var(--planet);
-  box-shadow: inset 1px 1px 2px #ffffff9c, inset -2px -2px 5px var(--planet), 0 0 28px color-mix(in srgb, var(--planet) 32%, transparent);
+  background: url('./planets.png') var(--column, 0%) var(--row, 0%) / 300% 300% no-repeat;
+  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--planet) 30%, transparent));
   transition: transform .5s var(--ease);
 }
-.planet-lab .planet, .planet-event .planet { rotate: 45deg; }
-.planet-bridge .planet, .planet-publishing .planet { width: clamp(2.5rem, 10cqw, 4rem); }
-.planet-bridge .planet::after, .planet-cards .planet::after {
-  content: '';
-  position: absolute;
-  inset: 35% -35%;
-  border: 2px solid var(--planet);
-  border-top-color: transparent;
-  border-radius: 50%;
-  transform: rotate(-26deg);
-}
+.planet-lab, .planet-cards { --column: 50%; }
+.planet-bridge, .planet-security { --column: 100%; }
+.planet-event, .planet-cards, .planet-security { --row: 50%; }
 .station:hover .planet, .station:focus-visible .planet { transform: scale(1.18); }
 .station:hover, .station:focus-visible { color: var(--accent); }
 .station-list { display: grid; align-content: center; }
@@ -114,15 +101,12 @@ html:has(.station-panel[open]) { overflow: hidden; }
 .station-panel img { width: 100%; max-height: 32dvh; object-fit: cover; object-position: top; border-radius: .75rem; }
 .station-panel img[hidden] { display: none; }
 .station-panel footer { padding-top: 1rem; border-top: 1px solid var(--line); }
-.card-preview input { display: block; margin-top: .5rem; width: 100%; padding: .75rem; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: .5rem; }
-.card-preview > div { display: grid; gap: 1rem; margin-top: 1rem; background: var(--planet); color: #18121b; padding: 1.5rem; border-radius: .75rem; }
-.card-preview strong { font: var(--heading-5); overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: no-preference) {
   .station-panel > div { animation: enter-station .45s var(--ease); }
   @keyframes enter-station { from { opacity: 0; transform: translateY(12px); } }
 }
 
-#top.universe {
+#work.universe {
   position: relative;
   isolation: isolate;
   width: 100%;
@@ -137,28 +121,28 @@ html:has(.station-panel[open]) { overflow: hidden; }
     radial-gradient(ellipse at 92% 20%, #66375855, transparent 42%), #060913;
   color: #f6f5ff;
 }
-#top .universe-bar { padding-inline: 5%; position: relative; z-index: 2; }
-#top .universe-bar:first-child > span { font-size: clamp(1.125rem, 2vw, 2rem); letter-spacing: -.04em; }
-#top .universe-bar button { border-color: #ffffff55; color: #fff; background: #15192f; }
-#top .legend { font-size: .875rem; color: #d4d9ed; }
-#top .legend a { color: #aff5ee; }
-#top .flight-field, #top .station-list {
+#work .universe-bar { padding-inline: 5%; position: relative; z-index: 2; }
+#work .universe-bar:first-child > span { font-size: clamp(1.125rem, 2vw, 2rem); letter-spacing: -.04em; }
+#work .universe-bar button { border-color: #ffffff55; color: #fff; background: #15192f; }
+#work .legend { font-size: .875rem; color: #d4d9ed; }
+#work .legend a { color: #aff5ee; }
+#work .flight-field, #work .station-list {
   aspect-ratio: auto;
   min-height: 0;
   height: 100%;
   align-self: center;
 }
-#top .flight-field { touch-action: none; cursor: crosshair; }
-#top .flight-field::before, #top .flight-field::after {
+#work .flight-field { touch-action: none; cursor: crosshair; }
+#work .flight-field::before, #work .flight-field::after {
   inset: 5% 12%;
   border: 1px solid #c7d3ff22;
   transform: rotate(-7deg);
 }
-#top .flight-field::after { inset: 16% 19%; border-style: dashed; transform: rotate(9deg); }
-#top .star-dust { inset: -25% -3%; transform: translate3d(var(--drift-x,0),var(--drift-y,0),0); }
-#top .star-dust i { background: #fff; }
-#top .star-dust i:nth-child(13n) { box-shadow: 0 0 10px 1px #a5bdff; }
-#top .flight-field .station {
+#work .flight-field::after { inset: 16% 19%; border-style: dashed; transform: rotate(9deg); }
+#work .star-dust { inset: -25% -3%; transform: translate3d(var(--drift-x,0),var(--drift-y,0),0); }
+#work .star-dust i { background: #fff; }
+#work .star-dust i:nth-child(13n) { box-shadow: 0 0 10px 1px #a5bdff; }
+#work .flight-field .station {
   width: max-content;
   max-width: 25%;
   min-width: 44px;
@@ -167,23 +151,30 @@ html:has(.station-panel[open]) { overflow: hidden; }
   font-size: clamp(.875rem,1.2vw,1.125rem);
   text-shadow: 0 2px 6px #000;
 }
-#top .station:hover, #top .station:focus-visible { color: #b4fff7; }
-#top .flight-field .planet {
+#work .station:hover, #work .station:focus-visible { color: #b4fff7; }
+#work .flight-field .planet {
   width: clamp(3.25rem, min(8.5vw,12vh), 8rem);
-  box-shadow: inset 2px 1px 4px #ffffffaa, inset -4px -4px 10px var(--planet), 0 0 50px color-mix(in srgb,var(--planet) 32%,transparent);
+
 }
-#top .flight-field .planet-bridge .planet, #top .flight-field .planet-publishing .planet {
+#work .flight-field .planet-bridge .planet, #work .flight-field .planet-publishing .planet {
   width: clamp(3.75rem,min(10vw,14vh),9rem);
 }
-#top .station-list { max-width: 48rem; margin: auto; overflow-y: auto; align-content: safe center; padding-inline: 1rem; }
-#top .station-list small { color: #b8c4dc; }
-#top .station-list button { border-color: #ffffff36; }
-.ship { position: absolute; inset: 0 auto auto 0; width: 46px; height: 56px; pointer-events: none; z-index: 2; filter: drop-shadow(0 0 11px #6cafff99); }
+#work .station-list { max-width: 48rem; margin: auto; overflow-y: auto; align-content: safe center; padding-inline: 1rem; }
+#work .station-list small { color: #b8c4dc; }
+#work .station-list button { border-color: #ffffff36; }
+.ship { position: absolute; inset: 0 auto auto 0; width: 72px; height: 72px; pointer-events: none; z-index: 2; filter: drop-shadow(0 0 11px #6cafff99); }
 .ship i { position: absolute; display: block; }
-.wings { inset: 11% 0 8%; background: linear-gradient(90deg,#ff755d 10%,#d5e2ff 11%,#566b92 47%,#eff8ff 85%,#ff755d 86%); clip-path:polygon(50% 0,100% 100%,50% 78%,0 100%); }
-.hull { inset: 0 28% 9%; background: linear-gradient(90deg,#81b1d8,#fff 45%,#a6c6e1 55%,#567da1); clip-path:polygon(50% 0,100% 70%,79% 100%,21% 100%,0 70%); }
-.cockpit { inset: 28% 40% 43%; border-radius: 75% 75% 45% 45%; background: #102342; box-shadow: inset 2px 2px 4px #5cecff; }
-.engine { inset: 82% 42% -18%; border-radius: 50%; background: #afffff; box-shadow: 0 5px 10px 3px #56bfff; transform-origin: top; }
+.shuttle { inset: 0; background: url('./planets.png') 0 100% / 300% 300% no-repeat; }
+.engine {
+  top: 92%;
+  left: 40%;
+  width: 6%;
+  height: 19%;
+  background: #d9ffff;
+  border-radius: 50%;
+  transform-origin: top;
+  box-shadow: 0 3px 7px 2px #3eacff, .85rem 0 0 #d9ffff, .85rem 3px 7px 2px #3eacff;
+}
 .flying .engine { transform: scaleY(2.25); }
 @media (prefers-reduced-motion: no-preference) {
   .ship .engine { transition: transform .25s var(--ease); }
@@ -191,21 +182,31 @@ html:has(.station-panel[open]) { overflow: hidden; }
   @keyframes shimmer { to { opacity: .12; } }
 }
 @media (max-width:760px) {
-  #top.universe { padding-top: 5.5rem; padding-bottom: 1rem; }
-  #top .flight-field { width: 92%; justify-self: center; }
-  #top .flight-field .station { max-width: 35%; font-size: .75rem; line-height: 1rem; gap: .5rem; }
-  #top .flight-field .planet-security { left: 17%; }
-  #top .flight-field .planet-bridge { left: 83%; }
-  #top .legend { font-size: .75rem; display: grid; grid-template-columns: 1fr auto; gap: .75rem; }
-  #top .pilot-help { grid-row: 1; grid-column: 1/-1; text-align: center; text-wrap: balance; }
-  #top .station-list small { display: none; }
-  .ship { width: 32px; height: 40px; }
+  #work.universe { padding-top: 5.5rem; padding-bottom: 1rem; }
+  #work .flight-field { width: 92%; justify-self: center; }
+  #work .flight-field .station { max-width: 35%; font-size: .75rem; line-height: 1rem; gap: .5rem; }
+  #work .flight-field .planet-security { left: 17%; }
+  #work .flight-field .planet-bridge { left: 83%; }
+  #work .legend { font-size: .75rem; display: grid; grid-template-columns: 1fr auto; gap: .75rem; }
+  #work .pilot-help { grid-row: 1; grid-column: 1/-1; text-align: center; text-wrap: balance; }
+  #work .station-list small { display: none; }
+  .ship { width: 52px; height: 52px; }
 }
 @media (max-height: 540px) and (orientation: landscape) {
-  #top.universe { min-height: 0; padding-block: 4.5rem .5rem; gap: 0; }
-  #top .flight-field .station .planet { width: 2rem; }
-  #top .flight-field .station { font-size: .75rem; gap: .25rem; }
-  #top .legend { display: flex; font-size: .75rem; }
-  #top .pilot-help { display: none; }
-  #top .universe-bar:first-child > span { font-size: 1rem; }
+  #work.universe { min-height: 0; padding-block: 4.5rem .5rem; gap: 0; }
+  #work .flight-field .station .planet { width: 2rem; }
+  #work .flight-field .station { font-size: .75rem; gap: .25rem; }
+  #work .legend { display: flex; font-size: .75rem; }
+  #work .pilot-help { display: none; }
+  #work .universe-bar:first-child > span { font-size: 1rem; }
+}
+
+#work.universe { scroll-margin-top: -6rem; }
+#work:has(dialog[open]) .flight-field .station > span + span,
+#work:has(dialog[open]) .ship { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .station-panel.landing[open] { animation: reveal-project .38s .62s var(--ease) both; }
+  .station-panel.landing[open]::backdrop { animation: dim-space .6s .38s var(--ease) both; }
+  @keyframes reveal-project { from { opacity: 0; transform: translateY(16px) scale(.96); } }
+  @keyframes dim-space { from { opacity: 0; } }
 }

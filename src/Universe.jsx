@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import Flight from './Flight.jsx';
 import './universe.css';
 
@@ -10,16 +10,6 @@ const stations = [
   { id: 'cards', name: 'Attendee Cards', place: 'Design studio', color: '#ffd783', x: 28, y: 81 },
   { id: 'security', name: 'Cybersecurity', place: 'Security centre', color: '#e998cc', x: 14, y: 47 }
 ];
-
-function CardPreview() {
-  const [name, setName] = useState('');
-  return <div className="card-preview">
-    <label>Preview a participation card
-      <input placeholder="Your name" maxLength={50} value={name} onChange={event => setName(event.target.value)} />
-    </label>
-    <div><small>Event participant</small><strong>{name.trim() || 'Your name'}</strong></div>
-  </div>;
-}
 
 export default function Universe({ projects, reduced, menuOpen }) {
   const [indexMode, setIndexMode] = useState(false);
@@ -45,13 +35,16 @@ export default function Universe({ projects, reduced, menuOpen }) {
     }
   }
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (active === null) return;
     const panel = dialog.current;
-    if (!panel.open) panel.showModal();
+    if (!panel.open) {
+      panel.classList.toggle('landing', !indexMode && !reduced);
+      panel.showModal();
+    }
     panel.scrollTop = 0;
     panel.querySelector('h2').focus({ preventScroll: true });
-  }, [active]);
+  }, [active, indexMode, reduced]);
 
   const destinations = stations.map((item, i) => (
     <button type="button" key={item.id} data-destination={i}
@@ -64,13 +57,13 @@ export default function Universe({ projects, reduced, menuOpen }) {
     </button>
   ));
 
-  return <section className="universe" id="top" aria-label="Engineering universe">
+  return <section className="universe" id="work" aria-label="Engineering universe">
     <div className="universe-bar">
       <span>Engineering universe</span>
       <button onClick={() => setIndexMode(!indexMode)}>{indexMode ? 'Fly spaceship' : 'Project index'}</button>
     </div>
     {indexMode ? <div className="station-list">{destinations}</div> :
-      <Flight paused={active !== null || menuOpen} reduced={reduced} land={explore}>
+      <Flight destination={active} paused={active !== null || menuOpen} reduced={reduced} land={explore}>
         <div className="star-dust" aria-hidden="true">
           {Array.from({ length: 320 }, (_, i) => <i key={i} style={{
             left: ((i * 137.51) % 100) + '%', top: ((i * i * 1.73) % 100) + '%',
@@ -82,13 +75,12 @@ export default function Universe({ projects, reduced, menuOpen }) {
     <div className="universe-bar legend">
       <span aria-live="polite">{visited.length} / 6 visited</span>
       {!indexMode && <span className="pilot-help">WASD or arrows to fly · Drag to steer · Select a planet to land</span>}
-      <a href="#profile">View portfolio</a>
+      <a href="work/">View all projects</a>
     </div>
     <dialog className="station-panel" ref={dialog} onClose={() => setActive(null)}
       aria-labelledby="station-title" onClick={event => {
         if (event.target === dialog.current) dialog.current.close();
       }} onKeyDown={event => {
-        if (event.target.tagName === 'INPUT') return;
         if (event.key === 'ArrowLeft') explore(active - 1);
         if (event.key === 'ArrowRight') explore(active + 1);
       }}>
@@ -101,8 +93,7 @@ export default function Universe({ projects, reduced, menuOpen }) {
           <a className="button" href={project.href}>View project</a>
         </>}
         {station.id === 'cards' && <>
-          <p>I built the Attendee Card Generator to create personalised participation cards for events. Try a sample below.</p>
-          <CardPreview />
+          <p>I built the Attendee Card Generator to create personalised participation cards for events.</p>
         </>}
         {station.id === 'security' && <>
           <p>I investigated a slow Android phone, documented eight findings and mapped the risks to ISO 27001 controls.</p>
