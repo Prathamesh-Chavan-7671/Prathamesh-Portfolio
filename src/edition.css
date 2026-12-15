@@ -94,7 +94,11 @@
 .project-card-content p { grid-column: 1 / -1; }
 .project-card-content h3 { font: var(--heading-3); letter-spacing: -.05em; }
 .project-card-content b, .project-card-content > span { margin: 0; }
-.demo { margin: 3rem 0 6rem; padding: clamp(1rem,4vw,4rem); }
+.work-index { display: flex; gap: .75rem 2rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.work-index a { color: var(--muted); text-underline-offset: .4em; }
+.work-index a:hover, .work-index a:focus-visible { color: var(--accent); }
+.project-card:target h3 { color: var(--accent); }
+.work { padding-bottom: 4rem; }
 .proof { background: none; border-radius: 0; border-width: 1px 0; }
 .proof > div { background: none; padding: 2rem .5rem; }
 .proof strong { font: var(--heading-3); letter-spacing: -.05em; }

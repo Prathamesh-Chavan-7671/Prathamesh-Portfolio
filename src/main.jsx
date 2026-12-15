@@ -1,23 +1,23 @@
 import React, { Suspense, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import '../assets/design.css';
 import './home.css';
 import './security-graphic.css';
 import HeroSkillCloud from './HeroSkillCloud.jsx';
 
-import { Showcase, PortfolioSearch, ContactForm } from './PortfolioTools.jsx';
+import { PortfolioSearch, ContactForm } from './PortfolioTools.jsx';
 import './studio.css';
-import Orbit from './Orbit.jsx';
+import Universe from './Universe.jsx';
 import './edition.css';
-const Workspace = React.lazy(() => import('./Workspace.jsx'));
+
 const PortraitAura = React.lazy(() => import('./PortraitAura.jsx'));
 
 const projects = [
-  { title: 'Knowledge-sharing platform', label: 'Editorial platform · Multi-role workflows', copy: 'Publishing and peer review in one structured workspace for contributors, editors and reviewers.', image: 'https://ik.imagekit.io/c9crfmeez/Pharminsight.png', href: 'work/knowledge-sharing-platform/', tone: 'sage', graphic: 'publishing' },
-  { title: 'NRG LIMS', label: 'Research operations · Lab lifecycle', copy: 'One platform for inventory, procurement, samples, safety and research publications.', image: 'https://ik.imagekit.io/c9crfmeez/LIMS%20Dashboard.png', href: 'work/inventory-management-app/', tone: 'moss', graphic: 'lab' },
-  { title: 'Exhibitor Engagement Program', label: 'Event engagement · Progressive web app', copy: 'QR-led booth engagement with quizzes and a live leaderboard for conference teams.', image: 'https://ik.imagekit.io/c9crfmeez/event.png', href: 'work/event-gamification-app/', tone: 'cream', graphic: 'event' },
-  { title: 'BRIDGE', label: 'Innovation platform · Industry collaboration', copy: 'A collaboration space for Mumbai Biocluster and industry partners, built for deployment.', image: 'https://ik.imagekit.io/c9crfmeez/Bridge.png', href: 'work/bridge-innovation-platform/', tone: 'forest', graphic: 'bridge' }
+  { title: 'Knowledge-sharing platform', label: 'Editorial platform · Multi-role workflows', copy: 'Publishing and peer review in one structured workspace for contributors, editors and reviewers.', image: 'https://ik.imagekit.io/c9crfmeez/Pharminsight.png', href: 'work/knowledge-sharing-platform/', tone: 'sage', graphic: 'publishing', task: 'Publish research' },
+  { title: 'NRG LIMS', label: 'Research operations · Lab lifecycle', copy: 'One platform for inventory, procurement, samples, safety and research publications.', image: 'https://ik.imagekit.io/c9crfmeez/LIMS%20Dashboard.png', href: 'work/inventory-management-app/', tone: 'moss', graphic: 'lab', task: 'Manage a lab' },
+  { title: 'Exhibitor Engagement Program', label: 'Event engagement · Progressive web app', copy: 'QR-led booth engagement with quizzes and a live leaderboard for conference teams.', image: 'https://ik.imagekit.io/c9crfmeez/event.png', href: 'work/event-gamification-app/', tone: 'cream', graphic: 'event', task: 'Engage attendees' },
+  { title: 'BRIDGE', label: 'Innovation platform · Industry collaboration', copy: 'A collaboration space for Mumbai Biocluster and industry partners, built for deployment.', image: 'https://ik.imagekit.io/c9crfmeez/Bridge.png', href: 'work/bridge-innovation-platform/', tone: 'forest', graphic: 'bridge', task: 'Connect industry partners' }
 ];
 const roles = [
   ['2024 to present', 'Full Stack Developer and IT Associate', 'Mumbai Biocluster'],
@@ -50,7 +50,7 @@ function App() {
     syncMotion();
     return () => preference.removeEventListener('change', syncMotion);
   }, []);
-  const [view, setView] = useState('Orbit');
+  const [view, setView] = useState('Universe');
   const [group, setGroup] = useState('All');
   const [light, setLight] = useState(() => document.documentElement.dataset.theme === 'light');
   function toggleTheme() {
@@ -61,10 +61,10 @@ function App() {
   }
   const [menuOpen, setMenuOpen] = useState(false);
   const menuToggle = useRef(null);
-  const hero = useRef(null);
-  const { scrollYProgress } = useScroll({ target: hero, offset: ['start start', 'end start'] });
-  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 48]);
-  const portraitRotate = useTransform(scrollYProgress, [0, 1], [0, 5]);
+
+
+
+
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -104,16 +104,22 @@ function App() {
       </div>
     </nav>
     <main id="main" tabIndex={-1} inert={menuOpen ? "" : undefined}>
-    <section className="hero" id="top" ref={hero}><div className="hero-copy"><motion.p variants={rise} initial={reduced ? false : "hidden"} animate="show" className="eyebrow">Full-stack engineer · Mumbai, India</motion.p><motion.h1 variants={rise} initial={reduced ? false : "hidden"} animate="show" transition={{ delay: .08 }}>Production<br />platforms,<br /><em>built to hold up.</em></motion.h1><motion.p variants={rise} initial={reduced ? false : "hidden"} animate="show" transition={{ delay: .16 }} className="lede">I design and ship web software from interface to deployment, with security-minded engineering built in from the start.</motion.p><motion.div variants={rise} initial={reduced ? false : "hidden"} animate="show" transition={{ delay: .24 }} className="hero-actions"><a className="button primary" href="#contact">Start a project</a><a className="textlink" href="#work">Explore selected work</a><a className="textlink" href="mailto:prathameshchavan8652@gmail.com?subject=Resume%20request">Request r&eacute;sum&eacute;</a></motion.div></div><motion.div className="portrait-stage" style={reduced ? undefined : { y: portraitY, rotateZ: portraitRotate }} initial={reduced ? false : { opacity: 0, scale: .94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .75, delay: .16, ease: easing }}><div className="stage-view">
-        {view === 'Orbit' ? <Orbit light={light} reduced={reduced} /> : view === 'Skills' ? <><Suspense fallback={null}>{!reduced && <PortraitAura />}</Suspense><HeroSkillCloud /></> :
-          <div className="room"><Suspense fallback={null}>{!reduced && <Workspace />}</Suspense></div>}
+    <section className="hero" id="top"><div className="hero-copy"><motion.p variants={rise} initial={reduced ? false : "hidden"} animate="show" className="eyebrow">Full-stack engineer · Mumbai, India</motion.p><motion.h1 variants={rise} initial={reduced ? false : "hidden"} animate="show" transition={{ delay: .08 }}>Production<br />platforms,<br /><em>built to hold up.</em></motion.h1><motion.p variants={rise} initial={reduced ? false : "hidden"} animate="show" transition={{ delay: .16 }} className="lede">I design and ship web software from interface to deployment, with security-minded engineering built in from the start.</motion.p><motion.div variants={rise} initial={reduced ? false : "hidden"} animate="show" transition={{ delay: .24 }} className="hero-actions"><a className="button primary" href="#contact">Start a project</a><a className="textlink" href="#work">Explore selected work</a><a className="textlink" href="mailto:prathameshchavan8652@gmail.com?subject=Resume%20request">Request r&eacute;sum&eacute;</a></motion.div></div><motion.div className="portrait-stage" initial={reduced ? false : { opacity: 0, scale: .94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .75, delay: .16, ease: easing }}><div className="stage-view">
+        {view === 'Universe' ? <Universe projects={projects} light={light} reduced={reduced} /> : <><Suspense fallback={null}>{!reduced && <PortraitAura />}</Suspense><HeroSkillCloud /></>}
       </div>
       <div className="choices switcher" aria-label="Hero display">
-        {['Orbit', 'Workspace', 'Skills'].map(option =>
+        {['Universe', 'Skills'].map(option =>
           <button key={option} aria-pressed={view === option} onClick={() => setView(option)}>{option}</button>
         )}
       </div><div className="portrait-glass"><span>BUILD</span><span>SHIP</span><span>SECURE</span></div></motion.div><div className="hero-meta"><span>Available for new work</span><span>Next.js · PostgreSQL · Docker</span></div></section>
-    <section className="section work" id="work"><div className="section-head"><p>01 / Selected work</p><motion.h2 className="work-statement" initial="muted" whileInView="readable" viewport={{ once: true, amount: .5 }} aria-label="Work that makes complex operations feel straightforward.">{'Work that makes complex operations feel straightforward.'.split(' ').map((word, index) => <React.Fragment key={word}><motion.span aria-hidden="true" variants={{ muted: { opacity: reduced ? 1 : .32 }, readable: { opacity: 1, transition: { delay: reduced ? 0 : index * .06, duration: reduced ? 0 : .5, ease: easing } } }}>{word}</motion.span>{' '}</React.Fragment>)}</motion.h2><a className="textlink" href="work/">View all projects</a></div><div className="project-grid">{projects.map((project, i) => <motion.a key={project.title} href={project.href} className={`project-card ${project.tone}`} initial={reduced ? false : { opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ delay: i * .08, duration: .65, ease: easing }} whileHover={reduced ? {} : { y: -6 }}><div className="project-visual"><span aria-hidden="true">{project.title}</span><img onError={event => { event.currentTarget.hidden = true; }} src={project.image} alt={project.title + " preview"} loading="lazy" /></div><div className="project-card-content"><p>{project.label}</p><h3>{project.title}</h3><span>{project.copy}</span><b>View project <i>↗</i></b></div></motion.a>)}</div><Showcase /></section>
+    <section className="section work" id="work"><div className="section-head"><p>01 / Selected work</p><motion.h2 className="work-statement" initial="muted" whileInView="readable" viewport={{ once: true, amount: .5 }} aria-label="Work that makes complex operations feel straightforward.">{'Work that makes complex operations feel straightforward.'.split(' ').map((word, index) => <React.Fragment key={word}><motion.span aria-hidden="true" variants={{ muted: { opacity: reduced ? 1 : .32 }, readable: { opacity: 1, transition: { delay: reduced ? 0 : index * .06, duration: reduced ? 0 : .5, ease: easing } } }}>{word}</motion.span>{' '}</React.Fragment>)}</motion.h2><a className="textlink" href="work/">View all projects</a></div><nav className="work-index" aria-label="Browse projects by task">
+      {projects.map(project => (
+        <a key={project.graphic} href={'#project-' + project.graphic}>
+          {project.task}
+        </a>
+      ))}
+    </nav>
+    <div className="project-grid">{projects.map((project, i) => <motion.a id={"project-" + project.graphic} key={project.title} href={project.href} className={`project-card ${project.tone}`} initial={reduced ? false : { opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: .2 }} transition={{ delay: i * .08, duration: .65, ease: easing }} whileHover={reduced ? {} : { y: -6 }}><div className="project-visual"><span aria-hidden="true">{project.title}</span><img onError={event => { event.currentTarget.hidden = true; }} src={project.image} alt={project.title + " preview"} loading="lazy" /></div><div className="project-card-content"><p>{project.label}</p><h3>{project.title}</h3><span>{project.copy}</span><b>View project <i>↗</i></b></div></motion.a>)}</div></section>
     <section className="proof" aria-label="Portfolio highlights">{[['2+', 'Years in production'], ['3', 'Live platforms shipped'], ['45.7%', 'Traffic growth delivered'], ['7', 'Websites managed'], ['5', 'Major projects'], ['1,782', 'Records migrated'], [String(certificates.length), 'Credentials']].map(([number, label], i) => <motion.div key={label} initial={reduced ? false : { opacity: 0, scale: .86 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, amount: .5 }} transition={{ delay: i * .1, duration: .65, ease: easing }} whileHover={reduced ? {} : { y: -5 }}><strong>{number}</strong><span>{label}</span></motion.div>)}</section>
     <PortfolioSearch projects={projects} roles={roles} certificates={certificates} />
     <section className="section experience" id="experience"><div className="section-head"><p>02 / Experience</p><h2>Full-stack work, connected to real-world outcomes.</h2><a className="textlink" href="experience/">Full experience</a></div><div className="timeline">{roles.map(([date, role, company], i) => <motion.article key={company} initial={reduced ? false : { opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: .4 }} transition={{ delay: i * .1, duration: .65, ease: easing }} whileHover={reduced ? {} : { x: 8 }}><span>{date}</span><div><h3>{role}</h3><p>{company}</p></div></motion.article>)}</div></section>

@@ -7,7 +7,7 @@ const drafts = new Set(['_template', 'event-management-platform']);
 for (const name of ['assets', 'experience', 'security', 'skills', 'work', 'writing']) {
   await cp(resolve(root, name), resolve(dist, name), {
     recursive: true,
-    filter: path => !drafts.has(basename(path)) && !/\.blend\d*$|(?:realistic-developer-room|realistic-room-preview|hoodie-developer)\.(?:glb|png)$/i.test(path)
+    filter: path => !drafts.has(basename(path)) && !/\.blend\d*$|(?:isometric-developer-room|realistic-developer-room|realistic-room-preview|hoodie-developer)\.(?:glb|png)$/i.test(path)
   });
 }
 for (const name of ['robots.txt', 'sitemap.xml', '404.html']) {
