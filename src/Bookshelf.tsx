@@ -180,7 +180,7 @@ const plates = [
     "M20 24H80V72H20ZM27 79H87V32M31 59Q39 44 47 59ZM33 41a6 6 0 1 0 12 0a6 6 0 1 0 -12 0M55 39H70M55 48H70M55 57H64",
     "M50 13L80 25V43Q80 71 50 87Q20 71 20 43V25ZM37 46H63V65H37ZM42 46V38a8 8 0 0 1 16 0V46M50 53V58",
 ]
-function CoverArt({ variant }: { variant: number }) {
+export function CoverArt({ variant }: { variant: number }) {
     return <svg width="100%" height="100%" viewBox="0 0 100 100" fill="none" stroke="#fff1cd">
         <circle cx="50" cy="50" r="48" opacity=".65" strokeWidth=".55"/>
         <circle cx="50" cy="50" r="44" strokeDasharray=".6 2" opacity=".7"/>
@@ -606,8 +606,7 @@ function __OriginkitBase_BookshelfCoverFlip(props: any) {
     return (
         <div
             ref={rootRef}
-            aria-hidden="true"
-            onPointerDown={onPointerMove}
+            role="group" aria-label="Project books"
             onPointerMove={e => { if (e.pointerType !== "touch") onPointerMove(e) }}
             onPointerEnter={e => { if (e.pointerType !== "touch") onPointerMove(e) }}
             onPointerLeave={onPointerLeave}
@@ -669,7 +668,11 @@ function __OriginkitBase_BookshelfCoverFlip(props: any) {
                             ref={(el) => { slotEls.current[i] = el }}
                             style={{ position: "absolute", left: 0, top: 0, ...initStyles[i].slot }}
                         >
+                            <button type="button" className="book-hit" aria-label={'Open ' + b.title}
+                                aria-haspopup="dialog" onFocus={e => { if (e.currentTarget.matches(':focus-visible')) props.onSelect(i) }}
+                                onClick={e => props.onOpen(i, e.currentTarget)} />
                             <div
+                                aria-hidden="true"
                                 ref={(el) => { bookEls.current[i] = el }}
                                 style={{
                                     position: "absolute", left: 0, bottom: 0, width: sw, height: h,
