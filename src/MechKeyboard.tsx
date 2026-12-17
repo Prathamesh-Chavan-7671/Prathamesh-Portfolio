@@ -56,7 +56,8 @@ const DEFAULTS = {
 }
 
 type Config = {
-    skills: Record<string, unknown>
+    skills: Record<string, string[]>
+    previewSkill: (letter: string | null) => void
     selectSkill: (letter: string) => void
     active: string
     finish: string
@@ -297,7 +298,7 @@ function planarUVs(geo: THREE.BufferGeometry, cx: number, cz: number) {
 }
 
 /** A legend drawn once per distinct label and shared by every cap using it. */
-function legendTexture(label: string, color: string, wide: boolean) {
+function legendTexture(label: string, color: string, wide: boolean, logo?: string) {
     const size = 128
     const canvas = document.createElement("canvas")
     canvas.width = wide ? size * 2 : size
@@ -316,6 +317,15 @@ function legendTexture(label: string, color: string, wide: boolean) {
     const tex = new THREE.CanvasTexture(canvas)
     tex.colorSpace = THREE.SRGBColorSpace
     tex.anisotropy = 4
+    if (logo) {
+        const image = new Image(size, size)
+        image.onload = () => {
+            ctx.clearRect(0, 0, size, size)
+            ctx.drawImage(image, 0, 0, size, size)
+            tex.needsUpdate = true
+        }
+        image.src = 'assets/skill-logos/' + logo + '.svg'
+    }
     return tex
 }
 
@@ -516,7 +526,7 @@ class KeyboardScene {
                 // White under a wrap: the colour multiplies into the print, so
                 // anything else shows the image wrong.
                 const skill = cfg.skills[label] ? label : null
-                const capColor = skill ? "#68ccbe" : wrapped
+                const capColor = skill ? "#e3eef8" : wrapped
                     ? "#FFFFFF"
                     : isMod
                       ? cfg.modColor || DEFAULTS.modColor
@@ -537,7 +547,7 @@ class KeyboardScene {
                         : cfg.legendColor || DEFAULTS.legendColor
                     const cacheKey = label + "|" + color
                     if (!legendTex.has(cacheKey)) {
-                        const tex = legendTexture(label, color, label.length > 1)
+                        const tex = legendTexture(label, color, label.length > 1, cfg.skills[label]?.[1])
                         if (tex) this.textures.push(tex)
                         legendTex.set(cacheKey, tex)
                     }
@@ -553,7 +563,7 @@ class KeyboardScene {
                         })
                         legend = new THREE.Mesh(legendGeo, lm)
                         legend.rotation.x = -Math.PI / 2
-                        const ls = skill ? 0.76 : label.length > 1 ? 0.62 : 0.44
+                        const ls = skill ? 0.68 : label.length > 1 ? 0.62 : 0.44
                         legend.scale.set(
                             ls * (label.length > 1 ? 2 : 1),
                             ls,
@@ -638,10 +648,18 @@ class KeyboardScene {
         }
     }
 
+    private setHover(key: Key | null) {
+        if (this.hovered === key) return
+        this.hovered = key
+        const skill = key?.mesh.userData.skill ?? null
+        this.container.style.cursor = skill ? "pointer" : ""
+        this.cfg.previewSkill(skill)
+    }
+
     private onPointerLeave = () => {
         this.gripTarget = 0
         this.onPointerUp()
-        this.hovered = null
+        this.setHover(null)
     }
 
     private onKeyDown = (e: KeyboardEvent) => {
@@ -822,7 +840,7 @@ class KeyboardScene {
         // finishes and are pushed straight through.
         if (!wrapped) {
             this.keys.forEach((k) => {
-                k.baseColor = k.mesh.userData.skill ? "#68ccbe" : k.isMod
+                k.baseColor = k.mesh.userData.skill ? "#e3eef8" : k.isMod
                     ? cfg.modColor || DEFAULTS.modColor
                     : cfg.keyColor || DEFAULTS.keyColor
                 k.material.color.set(k.baseColor)
@@ -882,8 +900,8 @@ class KeyboardScene {
         this.board.rotation.x = this.lean.x
         this.board.rotation.y = this.lean.y
 
-        const hover = this.grip > 0.01 ? this.pick() : null
-        this.hovered = hover
+        const hover = this.gripTarget ? this.pick() : null
+        this.setHover(hover)
 
         const damping = 2 * Math.sqrt(S.stiffness) * 0.6
         for (let i = 0; i < this.keys.length; i++) {
@@ -915,7 +933,7 @@ class KeyboardScene {
                         heat
                     )
             } else if (k === hover) {
-                k.material.color.set(base).lerp(new THREE.Color(0xffffff), 0.12)
+                k.material.color.set(k.mesh.userData.skill ? "#83fbe5" : base).lerp(new THREE.Color(0xffffff), 0.12)
             } else {
                 k.material.color.set(base)
             }
@@ -957,6 +975,7 @@ class KeyboardScene {
 
 export interface MechKeyboardProps {
     skills: Config["skills"]
+    previewSkill: Config["previewSkill"]
     selectSkill: Config["selectSkill"]
     active: string
     unavailable: () => void
@@ -1007,7 +1026,7 @@ export default function MechKeyboard(props: MechKeyboardProps) {
 
     const cfgRef = useRef<Config>(null as any)
     cfgRef.current = {
-        skills: props.skills, selectSkill: props.selectSkill, active: props.active,
+        skills: props.skills, previewSkill: props.previewSkill, selectSkill: props.selectSkill, active: props.active,
         finish,
         caseColor,
         keyColor,

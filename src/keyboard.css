@@ -36,3 +36,8 @@
   .skill-output, .board-controls { font-size: .75rem; margin-inline: 0; }
   .skill-output select { max-width: 30%; padding: .5rem .25rem; }
 }
+.skill-keys button { display: inline-flex; align-items: center; gap: .5rem; }
+.skill-keys img { background: #f3f7fa; border-radius: .25rem; padding: 2px; }
+@media (hover: none) {
+  .board-controls { font-size: .72rem; }
+}

@@ -3,3 +3,8 @@ try {
 } catch {
   document.documentElement.dataset.theme = 'dark';
 }
+
+const control = document.createElement('script');
+control.type = 'module';
+control.src = '/src/theme.tsx';
+document.head.appendChild(control);

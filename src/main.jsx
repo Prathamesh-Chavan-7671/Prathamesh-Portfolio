@@ -8,18 +8,13 @@ import SkillKeyboard from './SkillKeyboard.jsx';
 
 import { PortfolioSearch, ContactForm } from './PortfolioTools.jsx';
 import './studio.css';
-import Universe from './Universe.jsx';
+import ProjectShelf from './ProjectShelf.jsx';
+import { projects } from './projects.js';
 import './edition.css';
 import '../assets/observatory.css';
 
 
 
-const projects = [
-  { title: 'Knowledge-sharing platform', label: 'Editorial platform · Multi-role workflows', copy: 'Publishing and peer review in one structured workspace for contributors, editors and reviewers.', image: 'https://ik.imagekit.io/c9crfmeez/Pharminsight.png', href: 'work/knowledge-sharing-platform/', tone: 'sage', graphic: 'publishing', task: 'Publish research' },
-  { title: 'NRG LIMS', label: 'Research operations · Lab lifecycle', copy: 'One platform for inventory, procurement, samples, safety and research publications.', image: 'https://ik.imagekit.io/c9crfmeez/LIMS%20Dashboard.png', href: 'work/inventory-management-app/', tone: 'moss', graphic: 'lab', task: 'Manage a lab' },
-  { title: 'Exhibitor Engagement Program', label: 'Event engagement · Progressive web app', copy: 'QR-led booth engagement with quizzes and a live leaderboard for conference teams.', image: 'https://ik.imagekit.io/c9crfmeez/event.png', href: 'work/event-gamification-app/', tone: 'cream', graphic: 'event', task: 'Engage attendees' },
-  { title: 'BRIDGE', label: 'Innovation platform · Industry collaboration', copy: 'A collaboration space for Mumbai Biocluster and industry partners, built for deployment.', image: 'https://ik.imagekit.io/c9crfmeez/Bridge.png', href: 'work/bridge-innovation-platform/', tone: 'forest', graphic: 'bridge', task: 'Connect industry partners' }
-];
 const roles = [
   ['2024 to present', 'Full Stack Developer and IT Associate', 'Mumbai Biocluster'],
   ['2023 to 2024', 'Frontend Developer Intern', 'Nanomedicine Research Group'],
@@ -43,6 +38,9 @@ const easing = [0.22, 1, 0.36, 1];
 const rise = { hidden: { opacity: 0, y: 22 }, show: { opacity: 1, y: 0, transition: { duration: .65, ease: easing } } };
 
 function App() {
+  React.useLayoutEffect(() => {
+    if (location.hash === '#work') document.getElementById('work')?.scrollIntoView({ behavior: 'instant' });
+  }, []);
   const [reduced, setReduced] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
   useEffect(() => {
     const preference = matchMedia('(prefers-reduced-motion: reduce)');
@@ -53,13 +51,6 @@ function App() {
   }, []);
 
   const [group, setGroup] = useState('All');
-  const [light, setLight] = useState(() => document.documentElement.dataset.theme === 'light');
-  function toggleTheme() {
-    const theme = light ? 'dark' : 'light';
-    document.documentElement.dataset.theme = theme;
-    setLight(!light);
-    try { localStorage.setItem('portfolio-theme', theme); } catch {}
-  }
   const [menuOpen, setMenuOpen] = useState(false);
   const menuToggle = useRef(null);
 
@@ -101,13 +92,12 @@ function App() {
         <a href="#experience" onClick={() => setMenuOpen(false)}>Experience</a>
         <a href="#security" onClick={() => setMenuOpen(false)}>Security</a>
         <a href="writing/">Writing</a>
-        <button className="theme-button" onClick={toggleTheme}>{light ? 'Dark' : 'Light'} mode</button>
         <a className="navcta"  href="#contact" onClick={() => setMenuOpen(false)}>Start a project</a>
       </div>
     </nav>
     <main id="main" tabIndex={-1} inert={menuOpen ? "" : undefined}>
     <section className="hero" id="profile"><div className="hero-copy"><motion.p variants={rise} initial={reduced ? false : "hidden"} animate="show" className="eyebrow">Full-stack engineer · Mumbai, India</motion.p><motion.h1 variants={rise} initial={reduced ? false : "hidden"} animate="show" transition={{ delay: .08 }}>Production<br />platforms,<br /><em>built to hold up.</em></motion.h1><motion.p variants={rise} initial={reduced ? false : "hidden"} animate="show" transition={{ delay: .16 }} className="lede">I design and ship web software from interface to deployment, with security-minded engineering built in from the start.</motion.p><motion.div variants={rise} initial={reduced ? false : "hidden"} animate="show" transition={{ delay: .24 }} className="hero-actions"><a className="button primary" href="#contact">Start a project</a><a className="textlink" href="#work">Explore projects</a><a className="textlink" href="mailto:prathameshchavan8652@gmail.com?subject=Resume%20request">Request r&eacute;sum&eacute;</a></motion.div></div><SkillKeyboard reduced={reduced} /><div className="hero-meta"><span>Available for new work</span><span>Next.js · PostgreSQL · Docker</span></div></section>
-    <Universe projects={projects} reduced={reduced} menuOpen={menuOpen} />
+    <ProjectShelf />
     <section className="proof" aria-label="Portfolio highlights">{[['2+', 'Years in production'], ['3', 'Live platforms shipped'], ['45.7%', 'Traffic growth delivered'], ['7', 'Websites managed'], ['5', 'Major projects'], ['1,782', 'Records migrated'], [String(certificates.length), 'Credentials']].map(([number, label], i) => <motion.div key={label} initial={reduced ? false : { opacity: 0, scale: .86 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, amount: .5 }} transition={{ delay: i * .1, duration: .65, ease: easing }} whileHover={reduced ? {} : { y: -5 }}><strong>{number}</strong><span>{label}</span></motion.div>)}</section>
     <PortfolioSearch projects={projects} roles={roles} certificates={certificates} />
     <section className="section experience" id="experience"><div className="section-head"><p>02 / Experience</p><h2>Full-stack work, connected to real-world outcomes.</h2><a className="textlink" href="experience/">Full experience</a></div><div className="timeline">{roles.map(([date, role, company], i) => <motion.article key={company} initial={reduced ? false : { opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: .4 }} transition={{ delay: i * .1, duration: .65, ease: easing }} whileHover={reduced ? {} : { x: 8 }}><span>{date}</span><div><h3>{role}</h3><p>{company}</p></div></motion.article>)}</div></section>

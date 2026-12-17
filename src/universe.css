@@ -390,3 +390,24 @@ html:has(.station-panel[open]) { overflow: hidden; }
   @keyframes connect { from { scale: 0 1; opacity: 0; } }
   @keyframes signal { to { background-position: 183.333% 0; } }
 }
+.back-to-shelf {
+  position: absolute;
+  top: 1.4rem;
+  left: 5%;
+  z-index: 2;
+  font: var(--button-sm);
+  color: white;
+  padding: .5rem 0;
+}
+#work .legend { padding-right: max(5%, 8rem); }
+[data-theme="light"] #work.universe {
+  background: radial-gradient(ellipse at center, #273969, #101934);
+}
+[data-theme="light"] .back-to-shelf { color: white; }
+@media (max-width:760px) {
+  #work .legend { padding-right: 5%; padding-bottom: 3.4rem; }
+}
+@media (max-height:540px) and (orientation:landscape) {
+  .back-to-shelf { top: .4rem; }
+  #work .legend { padding-right: 8rem; padding-bottom: 0; }
+}

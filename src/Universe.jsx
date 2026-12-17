@@ -96,7 +96,7 @@ export default function Universe({ projects, reduced, menuOpen }) {
     <div className="universe-bar legend">
       <span aria-live="polite">{visited.length} / 6 visited</span>
       {!indexMode && <span className="pilot-help">WASD or arrows to fly · Drag to steer · Select a planet to land</span>}
-      <a href="work/">View all projects</a>
+      <a href="/work/">View all projects</a>
     </div>
     {station && !indexMode && !returning &&
       <ProjectLink key={station.id} dialog={dialog} color={station.color} reduced={reduced} />}
@@ -115,15 +115,15 @@ export default function Universe({ projects, reduced, menuOpen }) {
         {project && <>
           <img src={project.image} alt={project.title + ' preview'} onError={event => { event.currentTarget.hidden = true; }} />
           <p>{project.copy}</p>
-          <a className="button" href={project.href}>View project</a>
+          <a className="button" href={'/' + project.href}>View project</a>
         </>}
         {station.id === 'cards' && <>
           <p>I built the Attendee Card Generator to create personalised participation cards for events.</p>
         </>}
         {station.id === 'security' && <>
           <p>I investigated a slow Android phone, documented eight findings and mapped the risks to ISO 27001 controls.</p>
-          <a className="button" href="writing/endpoint-security-capacity-assessment/">Read the assessment</a>
-          <a href="security/">Explore security work</a>
+          <a className="button" href="/writing/endpoint-security-capacity-assessment/">Read the assessment</a>
+          <a href="/security/">Explore security work</a>
         </>}
         <footer><button onClick={() => explore(active - 1)}>Previous</button>
           <span>{active + 1} / 6</span><button onClick={() => explore(active + 1)}>Next</button></footer>
