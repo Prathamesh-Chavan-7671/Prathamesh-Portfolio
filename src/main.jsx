@@ -1,10 +1,10 @@
-import React, { Suspense, useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { motion } from 'framer-motion';
 import '../assets/design.css';
 import './home.css';
 import './security-graphic.css';
-import HeroSkillCloud from './HeroSkillCloud.jsx';
+import SkillKeyboard from './SkillKeyboard.jsx';
 
 import { PortfolioSearch, ContactForm } from './PortfolioTools.jsx';
 import './studio.css';
@@ -12,7 +12,7 @@ import Universe from './Universe.jsx';
 import './edition.css';
 import '../assets/observatory.css';
 
-const PortraitAura = React.lazy(() => import('./PortraitAura.jsx'));
+
 
 const projects = [
   { title: 'Knowledge-sharing platform', label: 'Editorial platform · Multi-role workflows', copy: 'Publishing and peer review in one structured workspace for contributors, editors and reviewers.', image: 'https://ik.imagekit.io/c9crfmeez/Pharminsight.png', href: 'work/knowledge-sharing-platform/', tone: 'sage', graphic: 'publishing', task: 'Publish research' },
@@ -106,10 +106,7 @@ function App() {
       </div>
     </nav>
     <main id="main" tabIndex={-1} inert={menuOpen ? "" : undefined}>
-    <section className="hero" id="profile"><div className="hero-copy"><motion.p variants={rise} initial={reduced ? false : "hidden"} animate="show" className="eyebrow">Full-stack engineer · Mumbai, India</motion.p><motion.h1 variants={rise} initial={reduced ? false : "hidden"} animate="show" transition={{ delay: .08 }}>Production<br />platforms,<br /><em>built to hold up.</em></motion.h1><motion.p variants={rise} initial={reduced ? false : "hidden"} animate="show" transition={{ delay: .16 }} className="lede">I design and ship web software from interface to deployment, with security-minded engineering built in from the start.</motion.p><motion.div variants={rise} initial={reduced ? false : "hidden"} animate="show" transition={{ delay: .24 }} className="hero-actions"><a className="button primary" href="#contact">Start a project</a><a className="textlink" href="#work">Explore projects</a><a className="textlink" href="mailto:prathameshchavan8652@gmail.com?subject=Resume%20request">Request r&eacute;sum&eacute;</a></motion.div></div><motion.div className="portrait-stage" initial={reduced ? false : { opacity: 0, scale: .94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: .75, delay: .16, ease: easing }}><div className="stage-view">
-        <Suspense fallback={null}>{!reduced && <PortraitAura />}</Suspense>
-        <HeroSkillCloud />
-      </div></motion.div><div className="hero-meta"><span>Available for new work</span><span>Next.js · PostgreSQL · Docker</span></div></section>
+    <section className="hero" id="profile"><div className="hero-copy"><motion.p variants={rise} initial={reduced ? false : "hidden"} animate="show" className="eyebrow">Full-stack engineer · Mumbai, India</motion.p><motion.h1 variants={rise} initial={reduced ? false : "hidden"} animate="show" transition={{ delay: .08 }}>Production<br />platforms,<br /><em>built to hold up.</em></motion.h1><motion.p variants={rise} initial={reduced ? false : "hidden"} animate="show" transition={{ delay: .16 }} className="lede">I design and ship web software from interface to deployment, with security-minded engineering built in from the start.</motion.p><motion.div variants={rise} initial={reduced ? false : "hidden"} animate="show" transition={{ delay: .24 }} className="hero-actions"><a className="button primary" href="#contact">Start a project</a><a className="textlink" href="#work">Explore projects</a><a className="textlink" href="mailto:prathameshchavan8652@gmail.com?subject=Resume%20request">Request r&eacute;sum&eacute;</a></motion.div></div><SkillKeyboard reduced={reduced} /><div className="hero-meta"><span>Available for new work</span><span>Next.js · PostgreSQL · Docker</span></div></section>
     <Universe projects={projects} reduced={reduced} menuOpen={menuOpen} />
     <section className="proof" aria-label="Portfolio highlights">{[['2+', 'Years in production'], ['3', 'Live platforms shipped'], ['45.7%', 'Traffic growth delivered'], ['7', 'Websites managed'], ['5', 'Major projects'], ['1,782', 'Records migrated'], [String(certificates.length), 'Credentials']].map(([number, label], i) => <motion.div key={label} initial={reduced ? false : { opacity: 0, scale: .86 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true, amount: .5 }} transition={{ delay: i * .1, duration: .65, ease: easing }} whileHover={reduced ? {} : { y: -5 }}><strong>{number}</strong><span>{label}</span></motion.div>)}</section>
     <PortfolioSearch projects={projects} roles={roles} certificates={certificates} />
