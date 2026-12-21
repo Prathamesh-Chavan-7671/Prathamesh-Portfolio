@@ -3,6 +3,6 @@
 .contact-tile-art { aspect-ratio: 1; max-width: 22rem; margin: auto; border-radius: 1.5rem; overflow: hidden; }
 .contact-tile-art > div { height: 100% !important; }
 .contact-tile strong { display: block; margin-top: 1rem; font-size: clamp(1.4rem, 2.5vw, 2.3rem); }
-.contact-tile span { color: var(--muted); font-size: .85rem; overflow-wrap: anywhere; }
+.contact-tile span { display: none; }
 .contact-tile:hover strong { color: var(--accent); }
 @media (max-width: 700px) { .contact-tiles { gap: .75rem; } .contact-tile strong { font-size: 1rem; } .contact-tile span { font-size: .68rem; } .contact-tile-art { border-radius: .8rem; } }

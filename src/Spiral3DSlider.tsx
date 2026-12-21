@@ -24,7 +24,9 @@ import { useEffect, useRef } from "react"
  */
 
 interface Slide {
-    image: string
+    image?: string
+    text?: string
+    eyebrow?: string
     /** Which band of the cover crop shows: -250 bottom edge flush, 0 centred, 250 top edge flush. */
     offsetY?: number
     alt: string
@@ -177,7 +179,7 @@ function __OriginkitBase_Spiral3DSlider(props: Spiral3DSliderProps) {
 
         // Wheel needs a non-passive listener so the page doesn't scroll underneath.
         const onWheel = (e: WheelEvent) => {
-            e.preventDefault()
+            if (!e.shiftKey) return
             lastInput.current = performance.now()
             const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX
             target.current += Math.sign(d) * Math.min(Math.abs(d), 160) * WHEEL_GAIN
@@ -251,7 +253,7 @@ function __OriginkitBase_Spiral3DSlider(props: Spiral3DSliderProps) {
             ref={rootRef}
             role="region"
             aria-roledescription="carousel"
-            aria-label="Spiral image gallery"
+            aria-label="Technology skills carousel"
             tabIndex={0}
             onKeyDown={onKeyDown}
             onPointerDown={onPointerDown}
@@ -266,7 +268,7 @@ function __OriginkitBase_Spiral3DSlider(props: Spiral3DSliderProps) {
                 overflow: "hidden",
                 background,
                 cursor: "grab",
-                touchAction: "none",
+                touchAction: "pan-y",
                 userSelect: "none",
                 outline: "none",
             }}
@@ -288,7 +290,7 @@ function __OriginkitBase_Spiral3DSlider(props: Spiral3DSliderProps) {
                             height: 72,
                             margin: "-36px 0 0 -54px",
                             overflow: "hidden",
-                            background: "#1c1c1e",
+                background: slide.color || "#1c1c1e",
                             backfaceVisibility: "visible",
                             willChange: "transform, filter",
                             pointerEvents: "auto",
@@ -312,6 +314,7 @@ function __OriginkitBase_Spiral3DSlider(props: Spiral3DSliderProps) {
                                 }}
                             />
                         )}
+                        {slide.text && <div className="spiral-copy"><small>{slide.eyebrow}</small><strong>{slide.text}</strong></div>}
                     </div>
                 ))}
             </div>

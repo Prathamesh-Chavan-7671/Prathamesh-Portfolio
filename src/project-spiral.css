@@ -1,4 +1,7 @@
 .project-spiral { overflow: hidden; }
 .project-spiral-stage { height: clamp(25rem, 52vw, 39rem); margin: -1rem -5% 0; background: radial-gradient(ellipse, #756ad42a, transparent 68%); }
 .project-spiral-stage > div { height: 100% !important; }
+.spiral-copy { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 1rem; color: #f7f5ef; text-shadow: 0 2px 12px #0008; }
+.spiral-copy small { font: 600 .62rem/1.2 system-ui; letter-spacing: .14em; text-transform: uppercase; opacity: .72; }
+.spiral-copy strong { display: block; margin-top: .45rem; font: 600 clamp(1.25rem, 3vw, 2.5rem)/1 Georgia, serif; }
 @media (max-width: 760px) { .project-spiral-stage { height: 28rem; margin-inline: -10%; } }
