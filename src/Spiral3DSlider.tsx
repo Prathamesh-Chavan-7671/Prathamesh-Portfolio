@@ -177,19 +177,26 @@ function __OriginkitBase_Spiral3DSlider(props: Spiral3DSliderProps) {
         io.observe(root)
         raf = requestAnimationFrame(frame)
 
-        // Wheel needs a non-passive listener so the page doesn't scroll underneath.
-        const onWheel = (e: WheelEvent) => {
-            if (!e.shiftKey) return
+        // The page owns the wheel. While this section is visible, page scroll drives
+        // the spiral so it only moves when the visitor enters and travels through it.
+        let previousScroll = window.scrollY
+        const onScroll = () => {
+            const nextScroll = window.scrollY
+            const delta = nextScroll - previousScroll
+            previousScroll = nextScroll
+            if (!visible) return
+            const rect = root.getBoundingClientRect()
+            if (rect.bottom <= 0 || rect.top >= window.innerHeight) return
+            if (!delta) return
             lastInput.current = performance.now()
-            const d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX
-            target.current += Math.sign(d) * Math.min(Math.abs(d), 160) * WHEEL_GAIN
+            target.current += Math.max(-1.8, Math.min(1.8, delta * WHEEL_GAIN * 2.2))
         }
-        root.addEventListener("wheel", onWheel, { passive: false })
+        window.addEventListener("scroll", onScroll, { passive: true })
 
         return () => {
             cancelAnimationFrame(raf)
             io.disconnect()
-            root.removeEventListener("wheel", onWheel)
+            window.removeEventListener("scroll", onScroll)
         }
     }, [])
 

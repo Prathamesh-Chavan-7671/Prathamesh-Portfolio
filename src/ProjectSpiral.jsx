@@ -16,7 +16,7 @@ export default function ProjectSpiral() {
   return <section className="section project-spiral" aria-labelledby="spiral-title">
     <div className="section-head"><p>Technical orbit</p><h2 id="spiral-title">The tools behind the work.</h2><span>Drag the spiral to explore the technologies I use to design, build and deploy platforms.</span></div>
     <div className="project-spiral-stage">
-      <Spiral3DSlider items={items} radius={360} verticalGap={70} cardWidth={255} cardHeight={350} autoRotate autoSpeed={18} smoothing={.16} blur={5} fov={38} cornerRadius={8} background="transparent" />
+      <Spiral3DSlider items={items} radius={360} verticalGap={70} cardWidth={255} cardHeight={350} autoRotate={false} autoSpeed={0} smoothing={.16} blur={5} fov={38} cornerRadius={8} background="transparent" />
     </div>
   </section>;
 }
