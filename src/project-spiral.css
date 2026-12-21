@@ -1,0 +1,4 @@
+.project-spiral { overflow: hidden; }
+.project-spiral-stage { height: clamp(25rem, 52vw, 39rem); margin: -1rem -5% 0; background: radial-gradient(ellipse, #756ad42a, transparent 68%); }
+.project-spiral-stage > div { height: 100% !important; }
+@media (max-width: 760px) { .project-spiral-stage { height: 28rem; margin-inline: -10%; } }
